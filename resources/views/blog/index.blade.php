@@ -205,6 +205,7 @@
     cursor: pointer;
     transition: all 0.3s;
     font-weight: 400;
+    padding:8px;
     
 
 }
