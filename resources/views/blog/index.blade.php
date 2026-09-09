@@ -213,6 +213,7 @@
     color: white;
     border-color: #667eea;
     box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+    padding:8px;
 }
 .blog-main-content {
     display: flex;
