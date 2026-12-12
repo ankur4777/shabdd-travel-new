@@ -79,7 +79,7 @@ CSS FILE: footer.css  (link in your layout head)
                         <li><a href="/about-page">About Us</a></li>
                         <li><a href="{{ route('careers.index') }}">Careers</a></li>
                         <li><a href="{{ route('reviews.index') }}">SHABDD Reviews</a></li>
-                        <li><a href="#">News</a></li>
+                        <li><a href="{{ route('blog.index') }}">Travel News</a></li>
                         <!-- <li>
                             <a href="#" class="st-footer-fraud-link">
                                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -143,61 +143,31 @@ CSS FILE: footer.css  (link in your layout head)
                     </ul>
                 </div>
 
-                {{-- Social --}}
+                {{-- Show only confirmed, configured social profiles. --}}
+                @php
+                    $socialLinks = [
+                        ['Facebook', config('travel.social.facebook'), 'facebook.png'],
+                        ['Instagram', config('travel.social.instagram'), 'instagram.png'],
+                        ['X.com', config('travel.social.x'), 'x.com.png'],
+                        ['LinkedIn', config('travel.social.linkedin'), 'linkedin.png'],
+                        ['YouTube', config('travel.social.youtube'), 'youtub.png'],
+                    ];
+                    $socialLinks = array_filter($socialLinks, static function ($link) {
+                        return is_string($link[1]) && filter_var($link[1], FILTER_VALIDATE_URL)
+                            && parse_url($link[1], PHP_URL_SCHEME) === 'https';
+                    });
+                @endphp
                 <div class="st-footer-col">
                     <h4 class="st-footer-col-title">Social</h4>
                     <ul class="st-footer-col-links st-footer-social-links">
-
-                        <li>
-                            <a href="#" class="st-footer-social-link">
-                                    {{-- Facebook --}}
-                                <span class="st-social-icon">
-                                    <img src="/footericon/facebook.png" alt="Facebook" class="st-social-icon-img">
-                                </span>
-                                Facebook
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="#" class="st-footer-social-link">
-                                {{-- Instagram --}}
-                                <span class="st-social-icon">
-                                  <img src="/footericon/instagram.png" alt="Instagram" class="st-social-icon-img">
-                                </span>
-                                Instagram
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="#" class="st-footer-social-link">
-                                {{-- X / Twitter --}}
-                                <span class="st-social-icon">
-                                   <img src="/footericon/x.com.png" alt="X.com" class="st-social-icon-img">
-                                </span>
-                                X.com
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="#" class="st-footer-social-link">
-                                {{-- LinkedIn --}}
-                                <span class="st-social-icon">
-                                   <img src="/footericon/linkedin.png" alt="LinkedIn" class="st-social-icon-img">
-                                </span>
-                                Linkedin
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="#" class="st-footer-social-link">
-                                {{-- YouTube --}}
-                                <span class="st-social-icon">
-                                    <img src="/footericon/youtub.png" alt="YouTube" class="st-social-icon-img">
-                                </span>
-                                Youtube
-                            </a>
-                        </li>
-
+                        @forelse($socialLinks as [$label, $url, $image])
+                            <li><a href="{{ $url }}" class="st-footer-social-link" target="_blank" rel="noopener noreferrer">
+                                <span class="st-social-icon"><img src="{{ asset('footericon/' . $image) }}" alt="" class="st-social-icon-img"></span>
+                                {{ $label }}
+                            </a></li>
+                        @empty
+                            <li><a href="{{ route('contact') }}">Contact us for social channels</a></li>
+                        @endforelse
                     </ul>
                 </div>
 

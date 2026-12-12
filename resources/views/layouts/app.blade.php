@@ -54,6 +54,7 @@
     <!-- Premium header styles -->
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
     @stack('styles')
+    <link rel="stylesheet" href="{{ asset('css/travel-frontend-fixes.css') }}?v=1">
 
 </head>
 
@@ -63,6 +64,7 @@
 
     @yield('content')
 
+    @include('partials.travel-chat')
     @include('partials.footer')
 
     <!-- Bootstrap JS -->
@@ -80,10 +82,7 @@
     <script src="{{ asset('js/script.js') }}" defer></script>
     @stack('scripts')
 
-    <script
-    src="https://chatbot.shabddtravels.in/widget/loader.js"
-    data-widget-key="WGT_JD24PH62NYEKX73M">
-</script>
+    <script src="{{ asset('js/travel-chat.js') }}?v=1" defer></script>
 
 
 </body>

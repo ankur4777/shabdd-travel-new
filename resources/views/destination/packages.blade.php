@@ -86,10 +86,10 @@
                             <i class="bi bi-clock"></i> Duration
                         </label>
                         <div class="df-chip-group" id="dfDurationGroup" role="group" aria-label="Duration">
-                            <button class="df-chip" data-filter="duration" data-value="weekend">Weekend</button>
-                            <button class="df-chip" data-filter="duration" data-value="3-5">3–5 Days</button>
-                            <button class="df-chip" data-filter="duration" data-value="5-7">5–7 Days</button>
-                            <button class="df-chip" data-filter="duration" data-value="7+">7+ Days</button>
+                            <button class="df-chip" data-filter="duration" data-value="weekend"><svg class="travel-inline-icon df-chip-option-icon df-chip-option-icon--duration-weekend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 11h18M7 15h3m4 0h3"/></svg> Weekend</button>
+                            <button class="df-chip" data-filter="duration" data-value="3-5"><svg class="travel-inline-icon df-chip-option-icon df-chip-option-icon--duration-3-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 11h18M7 15h3m4 0h3"/></svg> 3–5 Days</button>
+                            <button class="df-chip" data-filter="duration" data-value="5-7"><svg class="travel-inline-icon df-chip-option-icon df-chip-option-icon--duration-5-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 11h18M7 15h3m4 0h3"/></svg> 5–7 Days</button>
+                            <button class="df-chip" data-filter="duration" data-value="7+"><svg class="travel-inline-icon df-chip-option-icon df-chip-option-icon--duration-7-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 11h18M7 15h3m4 0h3"/></svg> 7+ Days</button>
                         </div>
                     </div>
 
@@ -99,13 +99,13 @@
                         </label>
                         <div class="df-chip-group df-chip-group--wrap" id="dfStyleGroup" role="group"
                             aria-label="Travel style">
-                            <button class="df-chip" data-filter="style" data-value="honeymoon">💑 Honeymoon</button>
-                            <button class="df-chip" data-filter="style" data-value="adventure">🧗 Adventure</button>
-                            <button class="df-chip" data-filter="style" data-value="family">👨👩👧 Family</button>
-                            <button class="df-chip" data-filter="style" data-value="solo">🎒 Solo</button>
-                            <button class="df-chip" data-filter="style" data-value="friends">🎉 Friends</button>
-                            <button class="df-chip" data-filter="style" data-value="luxury">✨ Luxury</button>
-                            <button class="df-chip" data-filter="style" data-value="corporate-tour">🏢 Corporate Tour</button>
+                            <button class="df-chip" data-filter="style" data-value="honeymoon"><svg class="travel-inline-icon df-chip-option-icon df-chip-option-icon--style-honeymoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg> Honeymoon</button>
+                            <button class="df-chip" data-filter="style" data-value="adventure"><svg class="travel-inline-icon df-chip-option-icon df-chip-option-icon--style-adventure" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5L16 8Z"/></svg> Adventure</button>
+                            <button class="df-chip" data-filter="style" data-value="family"><svg class="travel-inline-icon df-chip-option-icon df-chip-option-icon--style-family" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 4v2"/></svg> Family</button>
+                            <button class="df-chip" data-filter="style" data-value="solo"><svg class="travel-inline-icon df-chip-option-icon df-chip-option-icon--style-solo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="6" width="14" height="15" rx="4"/><path d="M9 6V4a3 3 0 0 1 6 0v2M8 13h8v5H8z"/></svg> Solo</button>
+                            <button class="df-chip" data-filter="style" data-value="friends"><svg class="travel-inline-icon df-chip-option-icon df-chip-option-icon--style-friends" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2Z"/></svg> Friends</button>
+                            <button class="df-chip" data-filter="style" data-value="luxury"><svg class="travel-inline-icon df-chip-option-icon df-chip-option-icon--style-luxury" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 9 4-5h10l4 5-9 11L3 9Z M3 9h18M7 4l5 16 5-16"/></svg> Luxury</button>
+                            <button class="df-chip" data-filter="style" data-value="corporate-tour"><svg class="travel-inline-icon df-chip-option-icon df-chip-option-icon--style-corporate-tour" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21V7h9v14M12 21V3h9v18M1 21h22M6 11h3m-3 4h3m6-8h3m-3 4h3m-3 4h3"/></svg> Corporate Tour</button>
                         </div>
                     </div>
 
@@ -127,10 +127,10 @@
                             <i class="bi bi-sun"></i> Season
                         </label>
                         <div class="df-chip-group df-chip-group--wrap" id="dfSeasonGroup" role="group" aria-label="Season">
-                            <button class="df-chip" data-filter="season" data-value="summer">☀️ Summer</button>
-                            <button class="df-chip" data-filter="season" data-value="winter">❄️ Winter</button>
-                            <button class="df-chip" data-filter="season" data-value="monsoon">🌧️ Monsoon</button>
-                            <button class="df-chip" data-filter="season" data-value="december">🎄 December</button>
+                            <button class="df-chip" data-filter="season" data-value="summer"><svg class="travel-inline-icon df-chip-option-icon df-chip-option-icon--season-summer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg> Summer</button>
+                            <button class="df-chip" data-filter="season" data-value="winter"><svg class="travel-inline-icon df-chip-option-icon df-chip-option-icon--season-winter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3"/></svg> Winter</button>
+                            <button class="df-chip" data-filter="season" data-value="monsoon"><svg class="travel-inline-icon df-chip-option-icon df-chip-option-icon--season-monsoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 15a4 4 0 1 1 1-7 6 6 0 0 1 11 2 3 3 0 0 1 0 5H5Zm2 3-1 3m6-3-1 3m6-3-1 3"/></svg> Monsoon</button>
+                            <button class="df-chip" data-filter="season" data-value="december"><svg class="travel-inline-icon df-chip-option-icon df-chip-option-icon--season-december" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 11h18M7 15h3m4 0h3"/></svg> December</button>
                         </div>
                     </div>
 
@@ -139,8 +139,8 @@
                             <i class="bi bi-star"></i> Minimum Rating
                         </label>
                         <div class="df-chip-group" id="dfRatingGroup" role="radiogroup" aria-label="Minimum rating">
-                            <button class="df-chip" data-filter="rating" data-value="4">4★ & above</button>
-                            <button class="df-chip" data-filter="rating" data-value="4.5">4.5★ & above</button>
+                            <button class="df-chip" data-filter="rating" data-value="4"><svg class="travel-inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg> 4 &amp; above</button>
+                            <button class="df-chip" data-filter="rating" data-value="4.5"><svg class="travel-inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg> 4.5 &amp; above</button>
                         </div>
                     </div>
 

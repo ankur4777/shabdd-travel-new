@@ -1,0 +1,67 @@
+/* Shared frontend fixes. Loaded after the existing breakpoint and page styles. */
+.st-hero .st-hero-btn-outline {
+    background: #fff; color: #a31b16; border: 2px solid #fff;
+    box-shadow: 0 4px 18px rgba(0,0,0,.22);
+}
+.st-hero .st-hero-btn-outline:hover,
+.st-hero .st-hero-btn-outline:focus-visible {
+    background: #ffeae8; color: #861410; border-color: #fff;
+}
+.st-hero .st-hero-btn-outline:focus-visible { outline: 3px solid #172033; outline-offset: 3px; }
+.st-header .st-navbar { background: #fff !important; }
+.st-header .st-navlink { color: #172033 !important; }
+.st-header .st-navlink:focus-visible,
+.st-header .st-mobile-pill:focus-visible { outline: 2px solid #172033; outline-offset: 3px; }
+@media (min-width: 992px) {
+    .st-header .st-topbar.st-desktop-only,
+    .st-header .st-nav-desktop.st-desktop-only,
+    .st-header .st-nav-actions.st-desktop-only { display: flex !important; }
+    .st-header .st-mobile-only,
+    .st-header .st-brand-copy.st-desktop-only { display: none !important; }
+    .st-header .st-navbar { width: 100% !important; max-width: none !important; height: auto !important; }
+    .st-header div.container.st-nav-inner {
+        display: grid !important; width: 100% !important; max-width: none !important;
+        grid-template-columns: auto minmax(0,1fr) auto !important;
+        gap: 8px !important; min-height: 60px !important; height: auto !important;
+        padding-inline: 12px !important;
+    }
+    .st-header .st-nav-links { flex-direction: row !important; flex-wrap: wrap !important; gap: 0; }
+    .st-header .st-navlink { font-size: 13px !important; padding: 12px 5px !important; height: auto !important; }
+    .st-header .st-navlink span { overflow: visible; text-overflow: clip; }
+    .st-header .st-nav-actions { gap: 8px !important; }
+    .st-header .st-cta { font-size: 12px !important; }
+}
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .st-header .st-navlink-icon { display: none !important; }
+    .st-header .st-brand img { width: 90px; }
+}
+@media (max-width: 991.98px) {
+    .st-header .st-desktop-only { display: none !important; }
+    .st-header .st-mobile-only { display: flex !important; }
+    .st-header div.container.st-nav-inner { width: 100% !important; grid-template-columns: auto auto !important; }
+}
+.st-header .st-mobile-overlay { z-index: 1055; }
+.st-header .st-mobile-drawer {
+    z-index: 1060; height: 100vh; height: 100dvh; max-height: 100dvh;
+    box-sizing: border-box; overflow: hidden; gap: 12px;
+    padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+}
+.st-mobile-drawer .st-mobile-head,
+.st-mobile-drawer .st-mobile-utility { flex: 0 0 auto; margin: 0; }
+.st-mobile-drawer .st-mobile-links,
+.st-mobile-drawer #stMobileSubmenuContent { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-bottom: 8px; }
+.st-mobile-drawer .st-mobile-links > * { flex-shrink: 0; }
+.st-mobile-drawer .st-mobile-submenu { position: static; height: auto; min-height: 0; flex: 1; }
+.st-mobile-drawer .st-mobile-submenu-header { padding: 8px 0; }
+.st-mobile-drawer .st-mobile-pill { gap: 4px; padding-inline: 6px; text-transform: none; letter-spacing: 0; }
+.st-mobile-drawer .st-mobile-pill-alt { color: #096b38; background: #e8f8ee; }
+@media (max-width: 360px) {
+    .st-mobile-drawer .st-mobile-utility { flex-wrap: wrap; }
+    .st-mobile-drawer .st-mobile-pill-plan { flex-basis: 100%; }
+}
+.travel-inline-icon { display: inline-block; width: 1.1em; height: 1.1em; flex: 0 0 1.1em; vertical-align: -.15em; }
+.travel-chat-section { padding: 24px 16px; }
+.travel-chat-section h2 { font-size: 1.2rem; }
+.travel-chat-section summary { color: #a31b16; font-weight: 700; cursor: pointer; padding: 10px 0; }
+.travel-chat-section iframe { display: block; width: 100%; max-width: 440px; height: 620px; max-height: 80vh; border: 1px solid #d8dde4; border-radius: 12px; }
+.travel-chat-section details + p { margin-top: 12px; }

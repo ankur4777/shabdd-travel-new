@@ -2,7 +2,7 @@
     <div class="st-topbar st-desktop-only">
         <div class="container st-topbar-inner">
             <div class="st-topbar-cluster">
-                <a href="tel:+91-9999999999" class="st-topbar-link">
+                <a href="tel:+917347673924" class="st-topbar-link">
                     <span class="st-topbar-icon" aria-hidden="true">
                         <svg viewBox="0 0 24 24" fill="none">
                             <path
@@ -14,7 +14,7 @@
                     <span>7347673924</span>
                 </a>
 
-                    <a href="tel:+91-9999999999" class="st-topbar-link">
+                    <a href="tel:+919643305791" class="st-topbar-link">
                     <span class="st-topbar-icon" aria-hidden="true">
                         <svg viewBox="0 0 24 24" fill="none">
                             <path
@@ -192,9 +192,7 @@
                 </div>
 
                 <div class="st-nav-actions st-desktop-only">
-                    <a href="#" class="st-mobile-profile-btn" aria-label="Profile">
-                        <img src="{{ asset('images/Profile image.jpg') }}" alt="">
-                    </a>
+                    
 
                     <button class="st-iconbtn" type="button" aria-label="Search" data-st-search-open>
                         <svg viewBox="0 0 24 24" fill="none">
@@ -203,7 +201,7 @@
                                 stroke-linecap="round" />
                         </svg>
                     </button>
-<a href="#" class="st-cta btn" role="button">
+<a href="{{ route('contact') }}" class="st-cta btn">
                         <span>Plan My Trip</span>
                        
                     </a>
@@ -218,10 +216,8 @@
                             <path d="m20 20-4.35-4.35" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
                         </svg>
                     </button>
-                         <a href="#" class="st-mobile-profile-btn" aria-label="Profile">
-                        <img src="{{ asset('images/Profile image.jpg') }}" alt="">
-                    </a>
-                    <button class="navbar-toggler st-mobile-toggle" type="button" id="stMobileToggle"
+                         
+                    <button class="navbar-toggler st-mobile-toggle" type="button" id="stMobileToggle" aria-controls="stMobileDrawer"
                         aria-label="Open menu" aria-expanded="false">
                         <span></span>
                         <span></span>
@@ -265,12 +261,11 @@
 
 
     <!-- mobile view -->
-    <aside class="st-mobile-drawer" id="stMobileDrawer" aria-label="Mobile navigation">
+    <aside class="st-mobile-drawer" id="stMobileDrawer" aria-label="Mobile navigation" aria-hidden="true" inert>
         <div class="st-mobile-head">
             <div class="st-mobile-profile">
-                <img class="st-mobile-profile-photo" src="{{ asset('images/Profile image.jpg') }}" alt="Anjali">
                 <div class="st-mobile-profile-copy">
-                    <span class="st-mobile-profile-name">Anjali</span>
+                    <span class="st-mobile-profile-name">Welcome to Shabdd Travels</span>
                 </div>
             </div>
 
@@ -284,9 +279,9 @@
         <div class="st-mobile-utility">
             
 
-            <a href="tel:+91-9999999999" class="st-mobile-pill"><i class="bi bi-telephone"></i> </a>
-            <a href="#" class="st-mobile-pill st-mobile-pill-alt"><i class="bi bi-whatsapp"></i></a>
-            <a href="#" class="st-mobile-pill st-mobile-pill-plan">Plan My Trip</a>
+            <a href="tel:+919643305791" class="st-mobile-pill" aria-label="Call Shabdd Travels" title="Call +91 96433 05791"><i class="bi bi-telephone" aria-hidden="true"></i><span>Call</span></a>
+            <a href="https://wa.me/919643305791" class="st-mobile-pill st-mobile-pill-alt" aria-label="Chat with Shabdd Travels on WhatsApp" title="WhatsApp +91 96433 05791"><i class="bi bi-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
+            <a href="{{ route('contact') }}" class="st-mobile-pill st-mobile-pill-plan">Plan My Trip</a>
         </div>
 
   
@@ -386,7 +381,7 @@
         const navbar = document.getElementById('stNavbar');
         const navShell = navbar ? navbar.closest('.st-nav-shell') : null;
         const headerEl = navbar ? navbar.closest('.st-header') : null;
-        const desktopMq = window.matchMedia('(min-width: 768px)');
+        const desktopMq = window.matchMedia('(min-width: 992px)');
         const searchEndpoint = @json(route('search.live', [], false));
         const searchOverlay = document.getElementById('stSearchOverlay');
         const searchPanel = document.getElementById('stSearchPanel');
@@ -532,13 +527,23 @@
         const open = function () {
             overlay.classList.add('show');
             drawer.classList.add('show');
+            drawer.inert = false;
+            drawer.setAttribute('aria-hidden', 'false');
+            closeSubmenu();
+            drawer.scrollTop = 0;
+            document.getElementById('stMobileLinksMain').scrollTop = 0;
             openBtn.setAttribute('aria-expanded', 'true');
+            closeBtn.focus({ preventScroll: true });
             document.body.style.overflow = 'hidden';
         };
 
         const close = function () {
+            const wasOpen = drawer.classList.contains('show');
             overlay.classList.remove('show');
             drawer.classList.remove('show');
+            if (wasOpen && drawer.contains(document.activeElement)) openBtn.focus({ preventScroll: true });
+            drawer.inert = true;
+            drawer.setAttribute('aria-hidden', 'true');
             openBtn.setAttribute('aria-expanded', 'false');
             document.body.style.overflow = '';
             // Close any open submenu
@@ -713,6 +718,8 @@
             // Show submenu, hide main menu
             mainLinksEl.style.display = 'none';
             submenuEl.classList.add('show');
+            contentEl.scrollTop = 0;
+            document.getElementById('stMobileSubmenuClose').focus({ preventScroll: true });
         };
 
         const closeSubmenu = function () {
@@ -777,13 +784,20 @@
 
         window.addEventListener('keydown', function (event) {
             if (event.key === 'Escape') {
-                closeSearch();
+                if (drawer.classList.contains('show')) {
+                    close();
+                } else {
+                    closeSearch();
+                }
             }
         });
 
         setScrolledState();
         window.addEventListener('scroll', setScrolledState, { passive: true });
-        window.addEventListener('resize', setScrolledState, { passive: true });
+        window.addEventListener('resize', function () {
+            if (desktopMq.matches && drawer.classList.contains('show')) close();
+            setScrolledState();
+        }, { passive: true });
 
         if (desktopMq.addEventListener) {
             desktopMq.addEventListener('change', setScrolledState);
