@@ -69,3 +69,8 @@
 /* Audit follow-up: ensure listing anchors clear the sticky navigation. */
 #trip-packages { scroll-margin-top: 110px; }
 .family-trip-hero .honeymoon-title, .family-trip-hero .honeymoon-desc { color: #172033; }
+
+.travel-catalog-filters { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:12px; align-items:end; background:#fff; border:1px solid #e4e7ec; border-radius:14px; padding:16px; margin:0 0 22px; }
+.travel-catalog-filters label { display:block; font-weight:700; font-size:13px; margin-bottom:6px; }
+.travel-catalog-actions { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+#domesticPackages,#intlPackages {scroll-margin-top:110px;}

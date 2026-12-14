@@ -226,7 +226,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         // Show/hide no results message
-        if (visibleCount === 0) {
+        if (visibleCount === 0 && (!featuredPost || featuredPost.style.display === 'none')) {
             showNoResults();
         } else {
             hideNoResults();
@@ -303,7 +303,7 @@ document.addEventListener('DOMContentLoaded', function() {
             featuredPost.style.display = hasFilters ? 'none' : 'block';
         }
 
-        if (visibleCount === 0) {
+        if (visibleCount === 0 && (!featuredPost || featuredPost.style.display === 'none')) {
             showNoResults();
         } else {
             hideNoResults();
@@ -347,7 +347,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         const newURL = `${window.location.pathname}?${currentParams.toString()}`;
-        window.history.pushState({}, '', currentParams.toString() ? newURL : window.location.pathname);
+        window.location.assign(currentParams.toString() ? newURL : window.location.pathname);
     }
 
     /**

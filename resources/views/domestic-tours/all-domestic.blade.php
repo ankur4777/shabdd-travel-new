@@ -135,7 +135,7 @@
                     <div class="domestic-empty">
                         <i class="bi bi-geo-alt"></i>
                         <h3>Destinations are being prepared</h3>
-                        <p>Add active India destinations in the admin panel and they will appear here.</p>
+                        <p>Contact our travel team to plan your next holiday in India.</p>
                     </div>
                 @endif
             </div>
@@ -159,7 +159,7 @@
                     <a href="{{ route('packages.index', ['travel_style' => 'adventure']) }}">
                         <i class="bi bi-compass"></i><strong>Outdoors</strong><span>Trails, roads and early starts</span>
                     </a>
-                    <a href="{{ route('packages.index', ['travel_style' => 'pilgrimage']) }}">
+                    <a href="{{ route('packages.index', ['travel_style' => 'religious']) }}">
                         <i class="bi bi-sunrise"></i><strong>Spiritual</strong><span>Meaningful places, comfortably paced</span>
                     </a>
                     <a href="{{ route('packages.index', ['travel_style' => 'corporate tour']) }}">
@@ -175,13 +175,14 @@
                     <div>
                         <p class="domestic-eyebrow domestic-eyebrow--dark">Ready itineraries</p>
                         <h2>Domestic tour packages</h2>
-                        <p>Live packages from the admin panel, ready to book or personalise.</p>
+                        <p>Explore domestic packages ready to book or personalise.</p>
                     </div>
                     <a href="{{ route('packages.index') }}">View all packages <i class="bi bi-arrow-right"></i></a>
                 </div>
 
+                @include('partials.catalog-filters', ['catalogPackages' => $packages, 'catalogRoute' => route('all-domestic'), 'catalogAnchor' => 'domesticPackages'])
                 <div class="domestic-package-grid">
-                    @forelse($packages as $package)
+                    @forelse($filteredPackages as $package)
                         <article class="domestic-package-card">
                             <a class="domestic-package-card__media" href="{{ route('packages.show', $package->slug) }}">
                                 <img src="{{ $imageUrl($package->image) }}" alt="{{ $package->title }}" loading="lazy">
@@ -200,9 +201,9 @@
                                 </p>
                                 <h3><a href="{{ route('packages.show', $package->slug) }}">{{ $package->title }}</a></h3>
                                 <div class="domestic-package-card__meta">
-                                    <span><i class="bi bi-calendar3"></i> {{ $package->duration_text ?: (($package->days ?: 'Flexible') . ($package->days ? ' days' : '')) }}</span>
+                                    <span><i class="bi bi-calendar3"></i> {{ \App\Support\PackageCatalog::duration($package->duration_text, $package->days) }}</span>
                                     @if($package->flight)
-                                        <span><i class="bi bi-airplane"></i> Flight {{ $package->flight }}</span>
+                                        <span><i class="bi bi-airplane"></i> {{ \App\Support\PackageCatalog::flightLabel($package->flight) }}</span>
                                     @endif
                                 </div>
                                 @if($package->feature_1 || $package->feature_2)
@@ -218,7 +219,7 @@
                                         @if($package->old_price && $package->old_price > $package->price)
                                             <del>₹{{ number_format($package->old_price) }}</del>
                                         @endif
-                                        <strong>₹{{ number_format($package->price) }}</strong>
+                                        <strong>{{ \App\Support\PackageCatalog::currency($package->price) }}</strong>
                                     </div>
                                     <a href="{{ route('packages.show', $package->slug) }}" aria-label="View {{ $package->title }}">
                                         <i class="bi bi-arrow-up-right"></i>
@@ -229,8 +230,8 @@
                     @empty
                         <div class="domestic-empty domestic-empty--wide">
                             <i class="bi bi-luggage"></i>
-                            <h3>No domestic packages are live yet</h3>
-                            <p>Add an India package in the admin panel and it will show here automatically.</p>
+                            <h3>No domestic packages match your filters</h3>
+                            <p>Try a different destination, budget or duration.</p>
                         </div>
                     @endforelse
                 </div>

@@ -42,12 +42,17 @@ class BlogController extends Controller
             })->values();
         }
 
+        $hasFilters = request()->filled('category') || request()->filled('destination') || request()->filled('search');
+        $featured = $hasFilters ? null : ($blogs->firstWhere('is_featured', true) ?? $blogs->first());
+        $gridBlogs = $blogs->reject(fn ($blog) => $featured && $blog['url'] === $featured['url'])->values();
+
         return view('blog.index', [
             'allBlogs' => $allBlogs,
             'blogs' => $blogs,
-            'featured' => $blogs->first(),
-            'highlights' => $blogs->take(4)->values(),
-            'latestStories' => $blogs->values(),
+            'gridBlogs' => $gridBlogs,
+            'featured' => $featured,
+            'highlights' => $gridBlogs->take(4)->values(),
+            'latestStories' => $gridBlogs,
             'blogDestinations' => $allBlogs
                 ->pluck('destination_name')
                 ->map(fn ($destination) => trim((string) $destination))
@@ -149,6 +154,7 @@ class BlogController extends Controller
 
         return [
             'slug' => $slug,
+            'is_featured' => (bool) ($blogData['is_featured'] ?? false),
             'destination_slug' => $destination->slug,
             'destination_name' => $destinationName,
             'country' => $destination->country,

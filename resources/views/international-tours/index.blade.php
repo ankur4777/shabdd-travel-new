@@ -143,8 +143,9 @@
                     <a href="{{ route('packages.index') }}">View all packages <i class="bi bi-arrow-right"></i></a>
                 </div>
 
+                @include('partials.catalog-filters', ['catalogPackages' => $packages, 'catalogRoute' => route('international-tours.index'), 'catalogAnchor' => 'intlPackages'])
                 <div class="intl-package-grid">
-                    @forelse($popularPackages as $package)
+                    @forelse($filteredPackages as $package)
                         <article class="intl-package-card">
                             <a class="intl-package-card__media" href="{{ route('packages.show', $package->slug) }}">
                                 <img src="{{ $imageUrl($package->image) }}" alt="{{ $package->title }}" loading="lazy">
@@ -154,8 +155,9 @@
                                 <p><i class="bi bi-geo-alt"></i> {{ collect([$package->city, $package->country])->filter()->unique()->implode(', ') ?: 'International' }}</p>
                                 <h3><a href="{{ route('packages.show', $package->slug) }}">{{ $package->title }}</a></h3>
                                 <div class="intl-package-card__meta">
-                                    <span><i class="bi bi-calendar3"></i> {{ $package->duration_text ?: (($package->days ?: 'Flexible') . ($package->days ? ' days' : '')) }}</span>
+                                    <span><i class="bi bi-calendar3"></i> {{ \App\Support\PackageCatalog::duration($package->duration_text, $package->days) }}</span>
                                     <span><i class="bi bi-star-fill"></i> {{ $package->rating ? number_format((float) $package->rating, 1) : 'New' }}</span>
+                                    <span><i class="bi bi-airplane"></i> {{ \App\Support\PackageCatalog::flightLabel($package->flight) }}</span>
                                 </div>
                                 @if($package->feature_1 || $package->feature_2)
                                     <ul>
@@ -167,7 +169,7 @@
                                 <div class="intl-package-card__footer">
                                     <div>
                                         <span>Starting from</span>
-                                        <strong>₹{{ number_format((int) $package->price) }}</strong>
+                                        <strong>{{ \App\Support\PackageCatalog::currency($package->price) }}</strong>
                                     </div>
                                     <a href="{{ route('packages.show', $package->slug) }}"><i class="bi bi-arrow-up-right"></i></a>
                                 </div>
@@ -176,7 +178,7 @@
                     @empty
                         <div class="intl-empty intl-empty--wide">
                             <i class="bi bi-luggage"></i>
-                            <h3>No international packages yet</h3>
+                            <h3>No international packages match your filters</h3>
                             <p>Contact our travel team for help finding an international trip that suits you.</p>
                         </div>
                     @endforelse

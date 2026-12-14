@@ -63,6 +63,13 @@ class Package extends Model
         'monsoon_special' => 'boolean',
     ];
 
+    // Never display corrupt historical ratings as valid customer ratings.
+    public function getRatingAttribute($value): ?float
+    {
+        return is_numeric($value) && (float) $value >= 0 && (float) $value <= 5
+            ? (float) $value : null;
+    }
+
     public function scopeDomestic(Builder $query): Builder
     {
         return $query->whereRaw('LOWER(COALESCE(type, \'\')) = ?', ['domestic']);

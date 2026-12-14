@@ -686,12 +686,12 @@
             @endif
 
             <div class="row g-4" id="blogGrid">
-                @foreach($blogs as $index => $blog)
+                @foreach($gridBlogs as $index => $blog)
 
                 <div class="col-md-6 blog-item" data-destination="{{ $blog['destination_name'] }}" data-category="{{ $blog['category'] }}" @if($index >= 6) style="display:none;" @endif>
                     <article class="blog-card">
                         <div class="blog-card-img-wrap">
-                            <img src="{{ $blog['image'] }}" alt="{{ $featured['image_alt_text'] }}" class="blog-card-img">
+                            <img src="{{ $blog['image'] }}" alt="{{ $blog['image_alt_text'] ?? $blog['title'] }}" class="blog-card-img">
                         </div>
                         <div class="blog-card-body">
                             <span class="blog-category">{{ $blog['category'] }}</span>
@@ -708,7 +708,7 @@
                 </div>
                 @endforeach
             </div>
-            @if($blogs->count() > 6)
+            @if($gridBlogs->count() > 6)
                 <div class="blog-grid-footer" data-blog-load-more-wrap>
                     <button type="button" class="blog-load-more-btn" data-blog-load-more>
                         See More
@@ -731,7 +731,7 @@
             <article class="latest-post-item">
                 <a href="{{ $post['url'] }}" class="latest-post-link">
                     <div class="latest-post-img">
-                        <img src="{{ $post['image'] }}" alt="{{ $featured['image_alt_text'] }}">
+                        <img src="{{ $post['image'] }}" alt="{{ $post['image_alt_text'] ?? $post['title'] }}">
                     </div>
                     <div class="latest-post-content">
                         <span class="latest-post-category">{{ $post['category'] }}</span>

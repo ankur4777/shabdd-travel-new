@@ -136,11 +136,8 @@
                                         </a>
 
                                         <div class="package-badges">
-                                            @if($package->duration_text)
-                                                <span>{{ $package->duration_text }}</span>
-                                            @elseif($package->days)
-                                                <span>{{ $package->days }} Days</span>
-                                            @endif
+                                            <span>{{ \App\Support\PackageCatalog::duration($package->duration_text, $package->days) }}</span>
+                                            <span>{{ \App\Support\PackageCatalog::flightLabel($package->flight) }}</span>
 
                                             @if($package->country)
                                                 <span>{{ $package->country }}</span>
@@ -171,8 +168,8 @@
                                                     <del>₹{{ number_format($package->old_price) }}</del>
                                                 @endif
 
-                                                <h4>₹{{ number_format($package->price) }}</h4>
-                                                <p>Per couple</p>
+                                                <h4>{{ \App\Support\PackageCatalog::currency($package->price) }}</h4>
+                                                <p>Confirm pricing basis with our team</p>
                                             </div>
 
                                             <a href="{{ route('packages.show', $package->slug) }}" class="package-btn">

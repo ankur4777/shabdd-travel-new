@@ -11,7 +11,7 @@ use Illuminate\View\View;
 
 class InternationalTourController extends Controller
 {
-    public function index(): View
+    public function index(\Illuminate\Http\Request $request): View
     {
         $destinations = Destination::query()
             ->active()
@@ -34,7 +34,11 @@ class InternationalTourController extends Controller
             ->filter(fn(Package $package) => strtolower(trim((string) $package->category)) === 'popular')
             ->values();
 
-        return view('international-tours.index', compact('destinations', 'packages', 'popularPackages'));
+        $filteredPackages = \App\Support\PackageCatalog::filter(
+            $request->hasAny(['destination', 'budget', 'duration', 'flight', 'sort']) ? $packages : $popularPackages,
+            $request
+        );
+        return view('international-tours.index', compact('destinations', 'packages', 'popularPackages', 'filteredPackages'));
     }
 
     public function visaAssistance(): View

@@ -572,6 +572,13 @@ class HomeController extends Controller
         $baseQuery = Package::query()
             ->where('category', $category);
 
+        if ($category === 'Budget Friendly') {
+            $baseQuery->where('price', '>', 0)->where(function (Builder $query) {
+                $query->where(fn (Builder $q) => $q->domestic()->where('price', '<=', 15000))
+                    ->orWhere(fn (Builder $q) => $q->international()->where('price', '<=', 65000));
+            });
+        }
+
         return $this->buildPackageListing($request, $baseQuery, $view);
     }
 

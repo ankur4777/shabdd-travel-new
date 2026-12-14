@@ -109,7 +109,7 @@ class DomesticTourController extends Controller
         return view('domestic-tours.honeymoon-picks', compact('packages'));
     }
 
-    public function allDomestic(): View
+    public function allDomestic(\Illuminate\Http\Request $request): View
     {
         $packageQuery = Package::query();
         $this->applyDomesticScope($packageQuery);
@@ -133,7 +133,8 @@ class DomesticTourController extends Controller
             ->orderByDesc('id')
             ->get();
 
-        return view('domestic-tours.all-domestic', compact('packages', 'destinations'));
+        $filteredPackages = \App\Support\PackageCatalog::filter($packages, $request);
+        return view('domestic-tours.all-domestic', compact('packages', 'destinations', 'filteredPackages'));
     }
 
     private function renderSeasonSpecials(Request $request, string $seasonColumn, string $seasonKey): View
