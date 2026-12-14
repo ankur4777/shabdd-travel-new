@@ -4,13 +4,13 @@
     {{-- Mobile Filter Trigger (sticky) --}}
     <div class="df-mobile-filter-bar d-lg-none">
         <button class="df-mobile-filter-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#dfFilterOffcanvas"
-            aria-controls="dfFilterOffcanvas">
+            aria-controls="dfFilterOffcanvas" aria-label="Open package filters" title="Open filters">
             <i class="bi bi-sliders2"></i>
             <span>Filters</span>
             <span class="df-filter-badge" id="dfMobileFilterBadge" style="display:none;">0</span>
         </button>
         <div class="df-mobile-sort-wrap">
-            <select class="df-mobile-sort-select" id="dfMobileSortSelect" aria-label="Sort by">
+            <select class="df-mobile-sort-select" id="dfMobileSortSelect" aria-label="Sort by" title="Sort packages">
                 <option value="popular">Most Popular</option>
                 <option value="budget">Budget Friendly</option>
                 <option value="luxury">Luxury</option>
@@ -211,7 +211,7 @@
                                         <span class="df-badge df-badge--{{ $package['tag'] }}">{{ ucfirst($package['tag']) }}</span>
                                     </div>
                                 @endif
-                                <button class="df-wishlist-btn" aria-label="Add to wishlist" data-wishlisted="false">
+                                <button class="df-wishlist-btn" aria-label="Add {{ $package['name'] }} to wishlist" title="Add to wishlist" data-wishlisted="false">
                                     <i class="bi bi-heart"></i>
                                 </button>
                                 <div class="df-card-rating">

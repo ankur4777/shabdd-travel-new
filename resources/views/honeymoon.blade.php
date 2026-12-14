@@ -26,11 +26,11 @@
                     </p>
 
                     <div class="honeymoon-buttons">
-                        <a href="{{ route('packages.index') }}" class="hero-btn-primary">
+                        <a href="#trip-packages" class="hero-btn-primary">
                             Explore Packages
                         </a>
 
-                        <a href="{{ route('blog.index') }}" class="hero-btn-outline">
+                        <a href="{{ route('contact') }}" class="hero-btn-outline">
                             Customize Tour
                         </a>
                     </div>

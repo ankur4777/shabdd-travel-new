@@ -94,10 +94,10 @@ class PackageResource extends Resource
                                 'wildlife' => 'Wildlife',
                                 'water activities' => 'Water Activities',
 
-                            ]),
+                            ])->required(),
 
                         TextInput::make('days')
-                            ->numeric(),
+                            ->numeric()->integer()->minValue(1)->required(),
                         TextInput::make('country'),
                         TextInput::make('state'),
                         TextInput::make('city'),
@@ -105,19 +105,19 @@ class PackageResource extends Resource
                         TextInput::make('duration_text'),
 
                         TextInput::make('rating')
-                            ->numeric(),
+                            ->numeric()->minValue(0)->maxValue(5)->step(0.1),
 
                         TextInput::make('price')
-                            ->numeric(),
+                            ->numeric()->minValue(0)->required(),
 
                         TextInput::make('old_price')
-                            ->numeric(),
+                            ->numeric()->minValue(0)->gte('price'),
 
                         Select::make('flight')
                             ->options([
                                 'included' => 'Included',
                                 'excluded' => 'Excluded',
-                            ]),
+                            ])->required(),
 
                         Select::make('theme')
                             ->options([
@@ -125,7 +125,7 @@ class PackageResource extends Resource
                                 'Hill' => 'Hill',
                                 'Island' => 'Island',
                                 'Desert' => 'Desert',
-                            ]),
+                            ])->required(),
 
                         Textarea::make('feature_1'),
 
@@ -277,9 +277,11 @@ class PackageResource extends Resource
                         default => 'Not set',
                     }),
 
-                TextColumn::make('price'),
+                TextColumn::make('price')->sortable(),
+                TextColumn::make('days')->sortable(),
+                TextColumn::make('created_at')->dateTime()->sortable()->toggleable(isToggledHiddenByDefault: true),
 
-                TextColumn::make('rating'),
+                TextColumn::make('rating')->sortable(),
 
                 IconColumn::make('featured')
                     ->boolean(),
@@ -288,6 +290,11 @@ class PackageResource extends Resource
                     ->label('Trending')
                     ->boolean(),
 
+            ])->filters([
+                \Filament\Tables\Filters\SelectFilter::make('type')->options(fn () => \App\Models\Package::query()->whereNotNull('type')->distinct()->orderBy('type')->pluck('type', 'type')->all()),
+                \Filament\Tables\Filters\SelectFilter::make('travel_style')->options(fn () => \App\Models\Package::query()->whereNotNull('travel_style')->distinct()->orderBy('travel_style')->pluck('travel_style', 'travel_style')->all()),
+                \Filament\Tables\Filters\SelectFilter::make('category')->options(fn () => \App\Models\Package::query()->whereNotNull('category')->distinct()->orderBy('category')->pluck('category', 'category')->all()),
+                \Filament\Tables\Filters\SelectFilter::make('flight')->options(fn () => \App\Models\Package::query()->whereNotNull('flight')->distinct()->orderBy('flight')->pluck('flight', 'flight')->all()),
             ]);
     }
 

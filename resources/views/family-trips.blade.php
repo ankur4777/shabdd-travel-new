@@ -4,7 +4,7 @@
     <div class="travel-style-page">
 
     {{-- HERO SECTION --}}
-    <section class="honeymoon-hero">
+    <section class="honeymoon-hero family-trip-hero" style="background-image: linear-gradient(90deg, rgba(255,255,255,.96), rgba(255,255,255,.45)), url('{{ asset('images/packages-image/Familiy.webp') }}');">
         <div class="container">
             <div class="honeymoon-hero-wrapper">
 
@@ -12,25 +12,24 @@
                 <div class="honeymoon-content">
 
                     <div class="hero-badge">
-                        <span>❤️ Let's travel the world together</span>
+                        <span>Family adventures for every generation</span>
                     </div>
 
                     <h1 class="honeymoon-title">
-                        Unforgettable Honeymoon <br>
-                        Experiences Start Here
+                        Unforgettable Family Holidays<br>
+                        Start Here
                     </h1>
 
                     <p class="honeymoon-desc">
-                        From dreamy beach escapes to romantic mountain retreats,
-                        we create unforgettable honeymoon journeys for couples.
+                        From beach breaks to mountain adventures, explore family-friendly holidays with flexible itineraries and experiences for all ages.
                     </p>
 
                     <div class="honeymoon-buttons">
-                        <a href="{{ route('packages.index') }}" class="hero-btn-primary">
+                        <a href="#trip-packages" class="hero-btn-primary">
                             Explore Packages
                         </a>
 
-                        <a href="{{ route('blog.index') }}" class="hero-btn-outline">
+                        <a href="{{ route('contact') }}" class="hero-btn-outline">
                             Customize Tour
                         </a>
                     </div>

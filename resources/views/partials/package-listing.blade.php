@@ -45,7 +45,7 @@
     }
 @endphp
 
-<section class="pkg-listing-section">
+<section class="pkg-listing-section" id="trip-packages">
     <div class="container">
         <div class="pkg-listing-top">
             <div class="section-heading text-start pkg-section-heading">

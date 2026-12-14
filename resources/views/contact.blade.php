@@ -1,9 +1,9 @@
 @extends('layouts.app')
 
 @section('meta')
-    <title>Contact SHABDD Travel</title>
+    <title>Contact SHABDD Travels</title>
     <meta name="description"
-        content="Contact SHABDD Travel for curated holiday packages, destination planning, support, and partnership enquiries.">
+        content="Contact SHABDD Travels for curated holiday packages, destination planning, support, and partnership enquiries.">
 @endsection
 
 @push('styles')
@@ -418,7 +418,7 @@
     <main class="contact-page">
         <section class="contact-hero">
             <div class="contact-hero-inner">
-                <p class="contact-kicker">Contact SHABDD Travel</p>
+                <p class="contact-kicker">Contact SHABDD Travels</p>
                 <h1 class="contact-title">Tell us where your next journey should begin.</h1>
                 <p class="contact-copy">
                     Our travel specialists help with custom holidays, package questions, destination guidance, and
@@ -434,11 +434,11 @@
                     <span>
                         <span class="contact-quick-label">Call support</span>
                         <span class="contact-phone-links">
-                            <a class="contact-phone-link" href="tel:+91 73476 73924" aria-label="Call +91 73476 73924">
+                            <a class="contact-phone-link" href="tel:+917347673924" aria-label="Call +91 73476 73924">
                                
                                 <span>+91 73476 73924</span>
                             </a>
-                            <a class="contact-phone-link" href="tel:+91 96433 05791" aria-label="Call +91 96433 05791">
+                            <a class="contact-phone-link" href="tel:+919643305791" aria-label="Call +91 96433 05791">
                                 
                                 <span>+91 96433 05791</span>
                             </a>
@@ -477,18 +477,18 @@
                     <p class="contact-section-kicker">Trip enquiry</p>
                     <h2 class="contact-section-title" id="contactFormTitle">Send your travel request</h2>
                     <p class="contact-section-text">
-                        Share a few details and the team will get back with a suitable package plan.
+                        Share a few details and the team will get back with a suitable package plan. Fields marked * are required.
                     </p>
 
                     <form class="contact-form" action="mailto:shabddtravel@gmail.com" method="POST" enctype="text/plain">
                         <div class="contact-field">
-                            <label for="contactName">Full name</label>
+                            <label for="contactName">Full name <span aria-hidden="true" class="text-danger">*</span></label>
                             <input id="contactName" name="name" type="text" placeholder="Your name" required>
                         </div>
 
                         <div class="contact-field">
-                            <label for="contactPhone">Phone number</label>
-                            <input id="contactPhone" name="phone" type="tel" maxlength="10" placeholder="+91 99999 99999" required>
+                            <label for="contactPhone">Phone number <span aria-hidden="true" class="text-danger">*</span></label>
+                            <input id="contactPhone" name="phone" type="tel" inputmode="tel" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" title="Enter a 10-digit phone number" required>
                         </div>
 
                         <div class="contact-field">
@@ -497,7 +497,7 @@
                         </div>
 
                         <div class="contact-field">
-                            <label for="contactInterest">Travel interest</label>
+                            <label for="contactInterest">Travel interest <span aria-hidden="true" class="text-danger">*</span></label>
                             <select id="contactInterest" name="interest" required>
                                 <option value="">Select interest</option>
                                 <option>Domestic tour</option>
@@ -527,7 +527,7 @@
                     <p class="contact-section-kicker">Office details</p>
                     <h2 class="contact-section-title">Plan with a specialist</h2>
                     <p class="contact-section-text">
-                        Reach the SHABDD Travel team for itinerary support, booking help, and custom package planning.
+                        Reach the SHABDD Travels team for itinerary support, booking help, and custom package planning.
                     </p>
 
                     <div class="contact-info-list">
@@ -560,7 +560,9 @@
 
                     <div class="contact-map">
                         <p class="contact-map-copy">
-                            <strong>Need a fast quote?</strong>
+                            <strong>Ghaziabad office</strong>
+                            <span>H.No. 232, Gali No. 14, Gulab Vatika, Loni, Ghaziabad, Uttar Pradesh 201102</span>
+                            <a href="https://www.google.com/maps/search/?api=1&amp;query=232%20Gali%2014%20Gulab%20Vatika%20Loni%20Ghaziabad%20201102" target="_blank" rel="noopener noreferrer">View on Google Maps</a>
                             <span>Send the destination, travel month, number of travellers, and preferred budget.</span>
                         </p>
                     </div>

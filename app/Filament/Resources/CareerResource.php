@@ -76,6 +76,8 @@ class CareerResource extends Resource
             TextColumn::make('experience'),
             TextColumn::make('job_location')->searchable(),
             IconColumn::make('is_active')->boolean(),
+        ])->filters([
+            \Filament\Tables\Filters\SelectFilter::make('job_type')->options(fn () => \App\Models\Career::query()->whereNotNull('job_type')->distinct()->orderBy('job_type')->pluck('job_type', 'job_type')->all()), \Filament\Tables\Filters\TernaryFilter::make('is_active'),
         ])->recordActions([EditAction::make()])
           ->toolbarActions([BulkActionGroup::make([DeleteBulkAction::make()])]);
     }

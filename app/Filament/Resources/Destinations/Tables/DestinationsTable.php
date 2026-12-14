@@ -40,7 +40,10 @@ class DestinationsTable
                     ->boolean(),
             ])
             ->filters([
-                //
+                \Filament\Tables\Filters\SelectFilter::make('type')->options(fn () => \App\Models\Destination::query()->whereNotNull('type')->distinct()->orderBy('type')->pluck('type', 'type')->all()),
+                \Filament\Tables\Filters\SelectFilter::make('theme')->options(fn () => \App\Models\Destination::query()->whereNotNull('theme')->distinct()->orderBy('theme')->pluck('theme', 'theme')->all()),
+                \Filament\Tables\Filters\SelectFilter::make('category')->options(fn () => \App\Models\Destination::query()->whereNotNull('category')->distinct()->orderBy('category')->pluck('category', 'category')->all()),
+                \Filament\Tables\Filters\TernaryFilter::make('is_active'), \Filament\Tables\Filters\TernaryFilter::make('is_seasonal_journey'),
             ])
             ->recordActions([
                 EditAction::make(),

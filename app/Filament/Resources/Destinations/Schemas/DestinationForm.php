@@ -86,8 +86,9 @@ class DestinationForm
                             ->default(false),
 
                         TextInput::make('price_from')
-                            ->numeric()
+                            ->numeric()->minValue(0)
                             ->required(),
+                        Toggle::make('is_active')->label('Published')->default(false),
 
                         TextInput::make('hero_subtitle'),
 
@@ -110,6 +111,7 @@ class DestinationForm
                             ->url(),
 
                         FileUpload::make('image_url')
+                            ->label('Cover Image')
                             ->disk('public')
                             ->image()
                             ->directory('destinations')
@@ -249,7 +251,7 @@ class DestinationForm
 
                                 TextInput::make('location'),
 
-                                TextInput::make('rating'),
+                                TextInput::make('rating')->numeric()->minValue(0)->maxValue(5)->step(0.1),
 
                                 Textarea::make('review'),
 
@@ -304,7 +306,7 @@ class DestinationForm
                     ->schema([
                         TextInput::make('offer_title'),
                         Textarea::make('offer_description'),
-                        TextInput::make('discount_percentage'),
+                        TextInput::make('discount_percentage')->numeric()->minValue(0)->maxValue(100),
                     ]),
 
             ]);

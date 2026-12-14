@@ -22,7 +22,7 @@
                 </p>
 
                 <div class="st-hero-actions">
-                    <a href="#" class="btn st-hero-btn st-hero-btn-primary">Explore Tours</a>
+                    <a href="{{ route('packages.index') }}" class="btn st-hero-btn st-hero-btn-primary">Explore Tours</a>
                     <a href="{{ route('contact') }}" class="btn st-hero-btn st-hero-btn-outline">Customize Trip</a>
                 </div>
             </div>
@@ -64,7 +64,7 @@
                     <div class="st-field-group">
                         <label class="st-field-label" for="hero-date">Travel Date</label>
                         <div class="st-date-field">
-                            <input id="hero-date" type="date" class="form-control st-field-control">
+                            <input id="hero-date" type="date" min="{{ now('Asia/Kolkata')->toDateString() }}" class="form-control st-field-control">
                           
                             </span>
                         </div>
@@ -386,7 +386,7 @@
                             </svg>
                         </button>
                     </div>
-                    <a href="{{ route('destinations.index') }}" class="rd-view-all-link">View all <span
+                    <a href="{{ route('destinations.index', ['category' => 'Trending']) }}" class="rd-view-all-link">View all <span
                             aria-hidden="true">→</span></a>
                 </div>
             </div>
@@ -405,7 +405,7 @@
                             <div class="rd-card-badge {{ $destination->badge_class }}">
                                 {{ $destination->badge_label ?: 'Trending' }}
                             </div>
-                            <button class="rd-wishlist" aria-label="Save {{ $destination->name }}" data-saved="false">
+                            <button class="rd-wishlist" aria-label="Save {{ $destination->name }}" title="Save {{ $destination->name }} to wishlist" data-saved="false">
                                 <svg viewBox="0 0 24 24" fill="none">
                                     <path
                                         d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
@@ -1405,7 +1405,7 @@
                             <div class="rd-card-badge rd-badge--bestseller pd-card-badge">
                                 {{ $destination->badge_label ?: 'Popular Pick' }}
                             </div>
-                            <button class="rd-wishlist pd-wishlist" aria-label="Save {{ $destination->name }}"
+                            <button class="rd-wishlist pd-wishlist" aria-label="Save {{ $destination->name }}" title="Save {{ $destination->name }} to wishlist"
                                 data-saved="false">
                                 <svg viewBox="0 0 24 24" fill="none">
                                     <path
@@ -1504,13 +1504,13 @@
     {{-- ── Mobile Filter Trigger (sticky) ── --}}
     <div class="df-mobile-filter-bar d-lg-none">
         <button class="df-mobile-filter-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#dfFilterOffcanvas"
-            aria-controls="dfFilterOffcanvas">
+            aria-controls="dfFilterOffcanvas" aria-label="Open destination filters" title="Open filters">
             <i class="bi bi-sliders2"></i>
             <span>Filters</span>
             <span class="df-filter-badge" id="dfMobileFilterBadge" style="display:none;">0</span>
         </button>
         <div class="df-mobile-sort-wrap">
-            <select class="df-mobile-sort-select" id="dfMobileSortSelect" aria-label="Sort by">
+            <select class="df-mobile-sort-select" id="dfMobileSortSelect" aria-label="Sort by" title="Sort destinations">
                 <option value="popular">Most Popular</option>
                 <option value="budget">Budget Friendly</option>
                 <option value="luxury">Luxury</option>
@@ -1751,7 +1751,7 @@
                                         <div class="df-card-badges">
                                             <span class="df-badge {{ $destination['badge']['class'] }}">{{ $destination['badge']['label'] }}</span>
                                         </div>
-                                        <button class="df-wishlist-btn" aria-label="Add {{ $destination['name'] }} to wishlist"
+                                        <button class="df-wishlist-btn" aria-label="Add {{ $destination['name'] }} to wishlist" title="Add to wishlist"
                                             data-wishlisted="false">
                                             <i class="bi bi-heart"></i>
                                         </button>
@@ -1850,26 +1850,7 @@
             <div class="hb-orb hb-orb--3" aria-hidden="true"></div>
 
             {{-- Floating hearts --}}
-            <div class="hb-hearts" aria-hidden="true">
-                <span class="hb-heart hb-heart--1">♥</span>
-                <span class="hb-heart hb-heart--2">♥</span>
-                <span class="hb-heart hb-heart--3">♥</span>
-                <span class="hb-heart hb-heart--4">♥</span>
-                <span class="hb-heart hb-heart--5">♥</span>
-                <span class="hb-heart hb-heart--6">♥</span>
-                <span class="hb-heart hb-heart--7">♥</span>
-                <span class="hb-heart hb-heart--8">♥</span>
-                <span class="hb-heart hb-heart--9">♥</span>
-                <span class="hb-heart hb-heart--10">♥</span>
-                <span class="hb-heart hb-heart--11">♥</span>
-                <span class="hb-heart hb-heart--12">♥</span>
-                <span class="hb-heart hb-heart--13">♥</span>
-                <span class="hb-heart hb-heart--14">♥</span>
-                <span class="hb-heart hb-heart--15">♥</span>
-                <span class="hb-heart hb-heart--16">♥</span>
-
-
-            </div>
+            
 
             {{-- 3D Content Card --}}
             <div class="hb-card">

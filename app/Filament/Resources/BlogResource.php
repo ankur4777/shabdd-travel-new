@@ -59,7 +59,8 @@ class BlogResource extends Resource
                             ->disk('public')
                             ->image()
                             ->directory('blogs')
-                            ->visibility('public'),
+                            ->visibility('public')
+                            ->required(fn ($get) => (bool) $get('is_active')),
 
                         TextInput::make('image_alt_text')
                             ->label('Image Alt Text')
@@ -74,14 +75,16 @@ class BlogResource extends Resource
                                 'Honeymoon' => 'Honeymoon',
                                 'Family Trips' => 'Family Trips',
                             ])
-                            ->searchable(),
+                            ->searchable()
+                            ->required(fn ($get) => (bool) $get('is_active')),
 
                         TextInput::make('reading_time')
                             ->numeric()
                             ->default(5),
 
                         DatePicker::make('published_at')
-                            ->default(now()),
+                            ->default(now())
+                            ->required(fn ($get) => (bool) $get('is_active')),
 
                         TextInput::make('author')
                             ->default('Shabdd Travel Team'),
@@ -94,6 +97,7 @@ class BlogResource extends Resource
                             ->columnSpanFull(),
 
                         RichEditor::make('content')
+                            ->required(fn ($get) => (bool) $get('is_active'))
                             ->columnSpanFull(),
 
                         Toggle::make('is_featured')
@@ -101,7 +105,8 @@ class BlogResource extends Resource
 
                         Toggle::make('is_active')
                             ->label('Active')
-                            ->default(true),
+                            ->default(false)
+                            ->live(),
                     ])
                     ->columns(2),
 
@@ -172,6 +177,10 @@ class BlogResource extends Resource
                 IconColumn::make('is_active')
                     ->label('Active')
                     ->boolean(),
+            ])->filters([
+                \Filament\Tables\Filters\SelectFilter::make('destination')->relationship('destination', 'name')->searchable()->preload(),
+                \Filament\Tables\Filters\SelectFilter::make('category')->options(fn () => \App\Models\Blog::query()->whereNotNull('category')->distinct()->orderBy('category')->pluck('category', 'category')->all()),
+                \Filament\Tables\Filters\TernaryFilter::make('is_active'), \Filament\Tables\Filters\TernaryFilter::make('is_featured'),
             ]);
     }
 

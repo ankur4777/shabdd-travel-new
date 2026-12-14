@@ -19,7 +19,7 @@
                             <span class="blog-card-category">{{ $blog['category'] }}</span>
                         </div>
                         <div class="blog-card-content">
-                            <h3 class="blog-card-title">{{ Str::limit($blog['title'], 60) }}</h3>
+                            <h3 class="blog-card-title">{{ $blog['title'] }}</h3>
                             <p class="blog-card-excerpt">{{ Str::limit($blog['excerpt'], 100) }}</p>
                             <div class="blog-card-meta">
                                 <span><i class="bi bi-clock"></i> {{ $blog['reading_time'] }} min</span>
@@ -150,6 +150,11 @@
 }
 
 .blog-card-title {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    overflow-wrap: normal;
     font-size: 1.25rem;
     font-weight: 800;
     color: #1f2937;

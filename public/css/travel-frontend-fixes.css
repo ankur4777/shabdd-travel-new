@@ -65,3 +65,7 @@
 .travel-chat-section summary { color: #a31b16; font-weight: 700; cursor: pointer; padding: 10px 0; }
 .travel-chat-section iframe { display: block; width: 100%; max-width: 440px; height: 620px; max-height: 80vh; border: 1px solid #d8dde4; border-radius: 12px; }
 .travel-chat-section details + p { margin-top: 12px; }
+
+/* Audit follow-up: ensure listing anchors clear the sticky navigation. */
+#trip-packages { scroll-margin-top: 110px; }
+.family-trip-hero .honeymoon-title, .family-trip-hero .honeymoon-desc { color: #172033; }

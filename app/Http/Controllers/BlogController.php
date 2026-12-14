@@ -110,7 +110,15 @@ class BlogController extends Controller
         return Destination::query()
             ->active()
             ->with(['blogPosts' => function ($query) {
-                $query->where('is_active', true)->orderBy('published_at', 'desc');
+                $query->where('is_active', true)
+                    ->whereNotNull('published_at')
+                    ->whereDate('published_at', '<=', now()->toDateString())
+                    ->where(function ($query) {
+                        $query->where('title', '!=', 'Osaka Travel Guide: Food, Culture and Exciting City Experiences')
+                            ->orWhereNull('content')
+                            ->orWhere('content', 'not like', '%This is just a testing%');
+                    })
+                    ->orderBy('published_at', 'desc');
             }])
             ->latest()
             ->get()

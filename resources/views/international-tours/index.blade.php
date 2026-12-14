@@ -34,19 +34,19 @@
                     <nav class="intl-breadcrumb" aria-label="Breadcrumb">
                         <a href="{{ route('home') }}">Home</a>
                         <i class="bi bi-chevron-right" aria-hidden="true"></i>
-                        <span>International tours</span>
+                        <span>International Tours</span>
                     </nav>
 
                     <p class="intl-eyebrow">International holidays</p>
                     <h1>See the world with the planning already handled.</h1>
                     <p class="intl-hero__lead">
-                        Browse international destinations added from the admin panel and match them with popular
+                        Browse international destinations and discover thoughtfully planned
                         packages built for families, couples, friends and premium travellers.
                     </p>
 
                     <div class="intl-hero__actions">
                         <a href="#intlDestinations" class="intl-btn intl-btn--light">Explore destinations <i class="bi bi-arrow-down"></i></a>
-                        <a href="{{ route('international-tours.visa-assistance') }}" class="intl-btn intl-btn--line">Visa assistance</a>
+                        <a href="{{ route('contact') }}" class="intl-btn intl-btn--line">Plan Custom Trip</a>
                     </div>
 
                     @if($destinationNames->isNotEmpty())
@@ -102,7 +102,7 @@
                                 <h3>{{ $destination->name }}</h3>
                                 <div>
                                     <span>{{ $destination->best_season ?: 'Season guidance available' }}</span>
-                                    <strong>{{ $destination->price_from ? 'From Rs ' . number_format($destination->price_from) : 'Explore' }}</strong>
+                                    <strong>{{ $destination->price_from ? 'From ₹' . number_format($destination->price_from) : 'Explore' }}</strong>
                                 </div>
                             </div>
                             <a href="{{ route('destinations.show', $destination) }}" aria-label="Explore {{ $destination->name }}"></a>
@@ -111,7 +111,7 @@
                         <div class="intl-empty">
                             <i class="bi bi-globe2"></i>
                             <h3>No international destinations yet</h3>
-                            <p>Mark destinations as International in the admin panel and they will show here automatically.</p>
+                            <p>New destinations are coming soon. Contact our travel team for a personalized itinerary.</p>
                         </div>
                     @endforelse
                 </div>
@@ -137,8 +137,8 @@
                 <div class="intl-heading">
                     <div>
                         <p class="intl-eyebrow intl-eyebrow--dark">Popular international packages</p>
-                        <h2>Packages marked International</h2>
-                        <p>Only packages with International type in the admin panel appear here.</p>
+                        <h2>Explore International Tour Packages</h2>
+                        <p>Discover curated international itineraries for your next holiday.</p>
                     </div>
                     <a href="{{ route('packages.index') }}">View all packages <i class="bi bi-arrow-right"></i></a>
                 </div>
@@ -167,7 +167,7 @@
                                 <div class="intl-package-card__footer">
                                     <div>
                                         <span>Starting from</span>
-                                        <strong>Rs {{ number_format((int) $package->price) }}</strong>
+                                        <strong>₹{{ number_format((int) $package->price) }}</strong>
                                     </div>
                                     <a href="{{ route('packages.show', $package->slug) }}"><i class="bi bi-arrow-up-right"></i></a>
                                 </div>
@@ -177,7 +177,7 @@
                         <div class="intl-empty intl-empty--wide">
                             <i class="bi bi-luggage"></i>
                             <h3>No international packages yet</h3>
-                            <p>Set package type to International and category to Popular in the admin panel to feature it here.</p>
+                            <p>Contact our travel team for help finding an international trip that suits you.</p>
                         </div>
                     @endforelse
                 </div>
