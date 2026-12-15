@@ -33,6 +33,29 @@
     $heroDescription = trim((string) ($destination->hero_description ?: $destination->short_description));
     $heroPrimaryUrl = $destination->hero_primary_url ?: '#destination-packages';
     $heroSecondaryUrl = $destination->hero_secondary_url ?: '#destination-gallery';
+
+    // Correct only the reported Goa CTAs; preserve valid CMS links.
+    $goaPackagesFallback = static function ($url, array $legacyAnchors = []): bool {
+        $url = trim((string) $url);
+        if ($url === '' || $url === '#' || in_array($url, $legacyAnchors, true)) {
+            return true;
+        }
+
+        $path = parse_url($url, PHP_URL_PATH);
+        $host = parse_url($url, PHP_URL_HOST);
+
+        return is_string($path) && trim($path, '/') === 'contact'
+            && ($host === null || in_array(strtolower((string) $host), ['shabddtravels.in', 'www.shabddtravels.in'], true));
+    };
+    $isGoa = $destination->slug === 'goa';
+    if ($isGoa && strcasecmp(trim((string) $destination->hero_primary_text), 'View Itinerary') === 0
+        && $goaPackagesFallback($heroPrimaryUrl, ['#destination-packages', '#destination-gallery'])) {
+        $heroPrimaryUrl = '#packages';
+    }
+    if ($isGoa && strcasecmp(trim((string) $destination->hero_secondary_text), 'View Itinerary') === 0
+        && $goaPackagesFallback($heroSecondaryUrl, ['#destination-packages', '#destination-gallery'])) {
+        $heroSecondaryUrl = '#packages';
+    }
 @endphp
 
 <section class="destination-st-hero destination-cinematic-hero" data-hero-media="video">
@@ -75,10 +98,16 @@
                             $cardImage = $card['image'] ?? null;
                             $cardImage = $cardImage ? $heroMediaUrl($cardImage) : null;
                             $cardUrl = $card['url'] ?? null;
+                            $isBagaPackagesFallback = $isGoa
+                                && strcasecmp(trim((string) ($card['title'] ?? '')), 'Baga Beach') === 0
+                                && $goaPackagesFallback($cardUrl, ['#destination-packages', '#destination-gallery']);
+                            if ($isBagaPackagesFallback) {
+                                $cardUrl = '#packages';
+                            }
                         @endphp
                         <article class="destination-hero-card destination-hero-card--{{ $loop->iteration }}">
                             @if ($cardUrl)
-                                <a class="destination-hero-card-link" href="{{ $cardUrl }}" aria-label="Explore {{ $card['title'] }}"></a>
+                                <a class="destination-hero-card-link" href="{{ $cardUrl }}" aria-label="{{ $isBagaPackagesFallback ? 'View Goa packages' : 'Explore ' . $card['title'] }}"></a>
                             @endif
                             <div class="destination-hero-card-image" @if ($cardImage) style="background-image:url('{{ $cardImage }}')" @endif></div>
                             <div class="destination-hero-card-content">
