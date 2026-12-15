@@ -549,6 +549,16 @@ class DestinationController extends Controller
             return null;
         }
 
+        // The Dubai package must never inherit a different destination's metadata.
+        if ($package->slug === 'dubai') {
+            $dubai = $destinations->filter(fn (Destination $destination) =>
+                in_array(strtolower(trim((string) $destination->country)), ['uae', 'united arab emirates', 'u.a.e.'], true)
+            );
+
+            return $dubai->first(fn (Destination $destination) => $destination->slug === 'dubai')
+                ?? $dubai->first(fn (Destination $destination) => strcasecmp(trim((string) $destination->name), 'Dubai') === 0);
+        }
+
         return $destinations
             ->sortByDesc(fn(Destination $destination) => $this->packageDestinationMatchScore($package, $destination))
             ->first();
