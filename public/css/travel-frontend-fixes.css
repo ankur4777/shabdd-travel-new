@@ -1,4 +1,20 @@
 /* Shared frontend fixes. Loaded after the existing breakpoint and page styles. */
+/* Homepage Explore Tours: outlined at rest, brand red on interaction. */
+.st-hero .st-hero-btn-primary {
+    background: rgba(17, 17, 17, 0.26);
+    color: var(--brand-primary-tint);
+    border: 1.5px solid rgba(255, 59, 48, 0.95);
+}
+.st-hero .st-hero-btn-primary:hover,
+.st-hero .st-hero-btn-primary:focus-visible {
+    background: var(--brand-primary);
+    color: #fff;
+    border-color: var(--brand-primary);
+}
+.st-hero .st-hero-btn-primary:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}
 .st-hero .st-hero-btn-outline {
     background: rgba(17, 17, 17, 0.26); color: var(--brand-primary-tint);
     border: 1.5px solid rgba(255, 59, 48, 0.95);
