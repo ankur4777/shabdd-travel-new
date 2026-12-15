@@ -3141,8 +3141,8 @@ div.container.st-nav-inner {
     position: absolute;
     top: 50%;
     z-index: 5;
-    width: 54px;
-    height: 54px;
+    width: 44px;
+    height: 44px;
     border: 1px solid #6c757d;
     border-radius: 50%;
     display: inline-flex;
