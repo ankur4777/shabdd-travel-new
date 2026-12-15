@@ -18,7 +18,7 @@
     .st-header .st-nav-actions.st-desktop-only { display: flex !important; }
     .st-header .st-mobile-only,
     .st-header .st-brand-copy.st-desktop-only { display: none !important; }
-    .st-header .st-navbar { width: 100% !important; max-width: none !important; height: auto !important; }
+    .st-header .st-navbar { width: 100% !important; max-width: none !important; height: auto !important; background: rgb(255 202 202 / 62%) !important; }
     .st-header div.container.st-nav-inner {
         display: grid !important; width: 100% !important; max-width: none !important;
         grid-template-columns: auto minmax(0,1fr) auto !important;
