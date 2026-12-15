@@ -789,7 +789,7 @@ div.container.st-nav-inner {
         position: absolute;
         left: 8px;
         right: 5px;
-        top: 25px;
+        top: auto;
         bottom: 5px;
         height: 2px;
         border-radius: 999px;
