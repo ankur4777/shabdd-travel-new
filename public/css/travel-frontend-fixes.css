@@ -1,11 +1,13 @@
 /* Shared frontend fixes. Loaded after the existing breakpoint and page styles. */
 .st-hero .st-hero-btn-outline {
-    background: #fff; color: #a31b16; border: 2px solid #fff;
-    box-shadow: 0 4px 18px rgba(0,0,0,.22);
+    background: rgba(17, 17, 17, 0.26); color: var(--brand-primary-tint);
+    border: 1.5px solid rgba(255, 59, 48, 0.95);
+    box-shadow: none;
 }
 .st-hero .st-hero-btn-outline:hover,
 .st-hero .st-hero-btn-outline:focus-visible {
-    background: #ffeae8; color: #861410; border-color: #fff;
+    background: #fff; color: #a31b16; border-color: #fff;
+    box-shadow: 0 4px 18px rgba(0,0,0,.22);
 }
 .st-hero .st-hero-btn-outline:focus-visible { outline: 3px solid #172033; outline-offset: 3px; }
 .st-header .st-navbar { background: #fff !important; }
