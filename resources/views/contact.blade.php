@@ -488,7 +488,11 @@
 
                         <div class="contact-field">
                             <label for="contactPhone">Phone number <span aria-hidden="true" class="text-danger">*</span></label>
-                            <input id="contactPhone" name="phone" type="tel" inputmode="tel" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" title="Enter a 10-digit phone number" required>
+                            <input id="contactPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel"
+                                pattern="(?:[0-9]{10}|\+91[0-9]{10}|\+(?!91)[1-9][0-9]{7,14})"
+                                placeholder="10 digits or +country code" title="Enter a 10-digit Indian number or an international number with country code"
+                                aria-describedby="contactPhoneError" required>
+                            <small id="contactPhoneError" class="text-danger" aria-live="polite" hidden></small>
                         </div>
 
                         <div class="contact-field">
@@ -590,3 +594,44 @@
         </section>
     </main>
 @endsection
+
+@push('scripts')
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const phone = document.getElementById('contactPhone');
+            const error = document.getElementById('contactPhoneError');
+            if (!phone || !error) return;
+
+            function validatePhone() {
+                // Only normalize common phone formatting; never silently remove letters.
+                if (/^[+0-9() \t\u00a0-]*$/.test(phone.value)) {
+                    const normalized = phone.value.replace(/[() \t\u00a0-]/g, '');
+                    if (phone.value !== normalized) phone.value = normalized;
+                }
+                phone.setCustomValidity('');
+                let message = '';
+                if (phone.validity.valueMissing) {
+                    message = 'Please enter your phone number.';
+                } else if (phone.validity.patternMismatch) {
+                    message = 'Enter 10 digits for India (with optional +91), or + followed by 8–15 digits for an international number.';
+                }
+                phone.setCustomValidity(message);
+                phone.setAttribute('aria-invalid', message ? 'true' : 'false');
+                error.textContent = message;
+                error.hidden = !message;
+            }
+
+            phone.addEventListener('input', validatePhone);
+            phone.addEventListener('blur', validatePhone);
+            phone.addEventListener('invalid', validatePhone);
+            // Handle restored or autofilled values before a valid form is submitted.
+            phone.form.addEventListener('submit', function (event) {
+                validatePhone();
+                if (!phone.validity.valid) {
+                    event.preventDefault();
+                    phone.reportValidity();
+                }
+            });
+        });
+    </script>
+@endpush
