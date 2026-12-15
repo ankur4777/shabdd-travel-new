@@ -22,7 +22,7 @@
 }
 .st-hero .st-hero-btn-outline:hover,
 .st-hero .st-hero-btn-outline:focus-visible {
-    background: #fff; color: #a31b16; border-color: #fff;
+    background: rgba(255, 59, 48, 0.95); color: white; 
     box-shadow: 0 4px 18px rgba(0,0,0,.22);
 }
 .st-hero .st-hero-btn-outline:focus-visible { outline: 3px solid #172033; outline-offset: 3px; }
