@@ -192,6 +192,13 @@
                 </div>
 
                 <div class="st-nav-actions st-desktop-only">
+                    {{-- Visual profile icon only; no customer account route is configured. --}}
+                    <span class="st-mobile-profile-btn" role="img" aria-label="Profile">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff3b30" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="8" r="3.5" />
+                            <path d="M5 21v-2a7 7 0 0 1 14 0v2" />
+                        </svg>
+                    </span>
                     
 
                     <button class="st-iconbtn" type="button" aria-label="Search" data-st-search-open>
