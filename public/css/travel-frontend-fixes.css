@@ -55,9 +55,30 @@
 .st-mobile-drawer .st-mobile-submenu-header { padding: 8px 0; }
 .st-mobile-drawer .st-mobile-pill { gap: 4px; padding-inline: 6px; text-transform: none; letter-spacing: 0; }
 .st-mobile-drawer .st-mobile-pill-alt { color: #096b38; background: #e8f8ee; }
-@media (max-width: 360px) {
-    .st-mobile-drawer .st-mobile-utility { flex-wrap: wrap; }
-    .st-mobile-drawer .st-mobile-pill-plan { flex-basis: 100%; }
+/* Keep mobile header controls comfortably tappable without changing desktop navigation. */
+@media (max-width: 991.98px) {
+    .st-header .st-mobile-nav-actions .st-mobile-search-btn,
+    .st-header .st-mobile-nav-actions .st-mobile-toggle {
+        width: 44px !important;
+        height: 44px !important;
+        min-width: 44px !important;
+        flex: 0 0 44px;
+    }
+}
+/* Prevent clipped Call / WhatsApp labels in the narrow mobile drawer. */
+@media (max-width: 575.98px) {
+    .st-mobile-drawer .st-mobile-utility {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .st-mobile-drawer .st-mobile-pill {
+        height: auto;
+        min-height: 44px;
+        white-space: normal;
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+    .st-mobile-drawer .st-mobile-pill-plan { grid-column: 1 / -1; }
 }
 .travel-inline-icon { display: inline-block; width: 1.1em; height: 1.1em; flex: 0 0 1.1em; vertical-align: -.15em; }
 .travel-chat-section { padding: 24px 16px; }
