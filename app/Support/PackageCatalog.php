@@ -25,6 +25,29 @@ final class PackageCatalog
         return 'Flexible';
     }
 
+    public static function displayLocation(?string $value): string
+    {
+        $parts = array_map('trim', explode(',', (string) $value));
+        $parts = array_filter($parts, fn ($part) => $part !== '');
+
+        return implode(', ', array_map(fn ($part) => strcasecmp($part, 'india') === 0 ? 'India' : $part, $parts));
+    }
+
+    public static function discountPercentage($value): string
+    {
+        $value = trim((string) $value);
+        if (!preg_match('/^(\d+(?:\.\d+)?)\s*%?$/', $value, $matches) || (float) $matches[1] > 100) {
+            return '';
+        }
+
+        return $matches[1] . '%';
+    }
+
+    public static function stayDuration(int $nights, int $days): string
+    {
+        return $nights . ($nights === 1 ? ' Night' : ' Nights') . ' / ' . $days . ($days === 1 ? ' Day' : ' Days');
+    }
+
     public static function flightLabel(?string $flight): string
     {
         return match (strtolower(trim((string) $flight))) {

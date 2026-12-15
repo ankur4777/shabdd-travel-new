@@ -512,8 +512,8 @@
 
                             <div class="hp-trending-package-card__body">
                                 <div class="hp-trending-package-card__meta">
-                                    <span>{{ $package['duration'] }}</span>
-                                    <span>{{ $package['location'] }}</span>
+                                    <span>{{ \App\Support\PackageCatalog::duration($package['duration'], null) }}</span>
+                                    <span>{{ \App\Support\PackageCatalog::displayLocation($package['location']) }}</span>
                                 </div>
                                 <h3><a href="{{ $package['url'] }}">{{ $package['title'] }}</a></h3>
                                 <p>{{ $package['feature'] }}</p>

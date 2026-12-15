@@ -158,7 +158,7 @@
 
     $offerTitle = $destination->offer_title ?: ('Get Free Expert ' . $destination->name . ' Itinerary');
     $offerDescription = $destination->offer_description ?: ('Unlock seasonal deals and custom routes for your next ' . $destination->name . ' holiday.');
-    $offerDiscount = trim((string) ($destination->discount_percentage ?? ''));
+    $offerDiscount = \App\Support\PackageCatalog::discountPercentage($destination->discount_percentage);
 
     $relatedPackageItems = collect($relatedPackages ?? [])->take(4)->values()->all();
 
@@ -587,7 +587,7 @@
                                         <div class="df-cards-grid" id="dfCardsGrid" aria-live="polite" aria-label="Package results">
                                     @forelse($packages as $package)
                                         @php
-                                            $packageDuration = $package['duration'] ?? '4D/3N';
+                                            $packageDuration = \App\Support\PackageCatalog::duration($package['duration'] ?? '4D/3N', null);
                                             $packageRating = number_format((float) ($package['rating'] ?? 4.5), 1);
                                             $packageOldPrice = $package['price'] ?? $destination->formatted_price;
                                             $packageNewPrice = $package['discounted_price'] ?? ($package['discounted price'] ?? '');
@@ -706,7 +706,7 @@
                         <div class="swiper-wrapper">
                             @foreach($packages as $package)
                                 @php
-                                    $packageDuration = $package['duration'] ?? '4D/3N';
+                                    $packageDuration = \App\Support\PackageCatalog::duration($package['duration'] ?? '4D/3N', null);
                                     $packageRating = number_format((float) ($package['rating'] ?? 4.5), 1);
                                     $packageOldPrice = $package['price'] ?? $destination->formatted_price;
                                     $packageNewPrice = $package['discounted_price'] ?? ($package['discounted price'] ?? '');
@@ -972,7 +972,7 @@
                 'sectionClass' => 'travel-gallery-section--destination',
                 'eyebrow' => $destination->name . ' Gallery',
                 'title' => '',
-                'description' => 'Gallery images uploaded from admin for this destination.',
+                'description' => 'Explore the sights and experiences that make this destination special.',
                 'modalTitle' => $destination->name,
                 'speed' => '64s',
             ])

@@ -31,10 +31,10 @@
             </nav>
 
             <header class="xpkd-head-cluster">
-                <p class="xpkd-head-kicker">{{ $pd['destination_tagline'] }}</p>
+                <p class="xpkd-head-kicker">{{ \App\Support\PackageCatalog::displayLocation($pd['destination_tagline']) }}</p>
                 <h1 class="xpkd-head-title">{{ $pd['package_title'] }}</h1>
                 <div class="xpkd-head-metrics">
-                    <span>{{ $pd['night_count'] }} Nights / {{ $pd['day_count'] }} Days</span>
+                    <span>{{ \App\Support\PackageCatalog::stayDuration((int) $pd['night_count'], (int) $pd['day_count']) }}</span>
                     <span>{{ $pd['package_rating'] }}/5 Rating</span>
                     <span>{{ number_format((int) $pd['review_count']) }} Reviews</span>
                 </div>
@@ -93,7 +93,7 @@
 
                         <div class="xpkd-side-split"></div>
                         <ul class="xpkd-side-facts">
-                            <li><span>Duration</span><strong>{{ $pd['package_duration'] }}</strong></li>
+                            <li><span>Duration</span><strong>{{ \App\Support\PackageCatalog::duration($pd['package_duration'], null) }}</strong></li>
                             <li><span>Destination</span><strong>{{ $destination->name }}</strong></li>
                             <li><span>Rating</span><strong>{{ $pd['package_rating'] }}/5</strong></li>
                         </ul>
@@ -257,7 +257,7 @@
 
                         <div class="xpkd-side-split"></div>
                         <ul class="xpkd-side-facts">
-                            <li><span>Duration</span><strong>{{ $pd['package_duration'] }}</strong></li>
+                            <li><span>Duration</span><strong>{{ \App\Support\PackageCatalog::duration($pd['package_duration'], null) }}</strong></li>
                             <li><span>Destination</span><strong>{{ $destination->name }}</strong></li>
                             <li><span>Rating</span><strong>{{ $pd['package_rating'] }}/5</strong></li>
                         </ul>

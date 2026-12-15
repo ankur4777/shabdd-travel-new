@@ -224,7 +224,7 @@
                                     <div>
                                         <h3 class="df-card-name">{{ $package['name'] }}</h3>
                                         <p class="df-card-location"><i class="bi bi-geo-alt-fill"></i>
-                                            {{ $package['destination_country'] ?? $package['destination_name'] }}</p>
+                                            {{ \App\Support\PackageCatalog::displayLocation($package['destination_country'] ?? $package['destination_name']) }}</p>
                                     </div>
                                     <div class="df-card-price-block">
                                         <span class="df-price-from">From</span>
@@ -232,7 +232,7 @@
                                     </div>
                                 </div>
                                 <div class="df-card-highlights">
-                                    <span><i class="bi bi-clock"></i> {{ $package['duration'] }}</span>
+                                    <span><i class="bi bi-clock"></i> {{ \App\Support\PackageCatalog::duration($package['duration'], null) }}</span>
                                     <span><i class="bi bi-check-circle"></i> Hotel Included</span>
                                     <span><i class="bi bi-camera"></i> Sightseeing</span>
                                 </div>

@@ -140,7 +140,7 @@
                                             <span>{{ \App\Support\PackageCatalog::flightLabel($package->flight) }}</span>
 
                                             @if($package->country)
-                                                <span>{{ $package->country }}</span>
+                                                <span>{{ \App\Support\PackageCatalog::displayLocation($package->country) }}</span>
                                             @endif
 
                                             @if($package->theme)
