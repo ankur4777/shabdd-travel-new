@@ -6232,12 +6232,14 @@ div.container.st-nav-inner {
 
 .df-mobile-sort-wrap {
     position: relative;
-    flex: 1;
+    flex: 0 1 auto;
     min-width: 0;
 }
 
 .df-mobile-sort-select {
+    display: block;
     width: auto;
+    max-width: 100%;
     appearance: none;
     -webkit-appearance: none;
     background: var(--df-bg);
@@ -6248,7 +6250,7 @@ div.container.st-nav-inner {
     color: var(--df-black);
     cursor: pointer;
     outline: none;
-    padding: 10px 37px;
+    padding: 10px 36px 10px 16px;
 }
 
 .df-mobile-sort-chevron {
