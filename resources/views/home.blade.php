@@ -798,6 +798,15 @@
 
         }
 
+        /* Centre a single remaining card without widening it on the two-column layout. */
+        @media (min-width: 768px) and (max-width: 991px) {
+            .hp-trending-packages__grid > .hp-trending-package-card:last-child:nth-child(odd) {
+                grid-column: 1 / -1;
+                width: calc((100% - 20px) / 2);
+                justify-self: center;
+            }
+        }
+
         @media (max-width: 767px) {
             .hp-trending-packages {
                 padding-inline: 12px;
