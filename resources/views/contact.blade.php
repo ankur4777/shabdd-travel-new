@@ -278,7 +278,20 @@
         }
 
         .contact-field textarea {
-            min-height: 132px;
+            box-sizing: border-box;
+            display: block;
+            min-width: 0;
+            min-height: 156px;
+            max-height: 300px;
+            field-sizing: content;
+            font-size: 1rem;
+            font-weight: 400;
+            line-height: 1.55;
+            padding: 14px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            overflow-x: hidden;
+            overflow-y: auto;
             resize: vertical;
         }
 
