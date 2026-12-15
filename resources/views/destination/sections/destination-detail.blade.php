@@ -326,7 +326,7 @@
                     @if($offerDiscount !== '')
                         <span class="seo-dd-badge">{{ $offerDiscount }} Off</span>
                     @endif
-                    <a href="#" class="seo-dd-btn seo-dd-btn-primary seo-dd-btn-block">Claim Offer</a>
+                    <a href="{{ route('contact', ['offer_destination' => $destination->slug, 'offer' => $offerTitle]) }}#contactFormTitle" class="seo-dd-btn seo-dd-btn-primary seo-dd-btn-block">Claim Offer</a>
                 </article>
             </div>
         </div>
@@ -924,7 +924,7 @@
                         @if($offerDiscount !== '')
                             <span class="seo-dd-badge">{{ $offerDiscount }} Off</span>
                         @endif
-                        <a href="#" class="seo-dd-btn seo-dd-btn-primary seo-dd-btn-block">Claim Offer</a>
+                        <a href="{{ route('contact', ['offer_destination' => $destination->slug, 'offer' => $offerTitle]) }}#contactFormTitle" class="seo-dd-btn seo-dd-btn-primary seo-dd-btn-block">Claim Offer</a>
                     </article>
                 </div>
             </aside>

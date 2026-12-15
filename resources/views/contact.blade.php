@@ -522,6 +522,13 @@
                                     $enquiryTitle = is_string($enquiryTitle) && trim($enquiryTitle) !== '' && strlen($enquiryTitle) <= 1024
                                         ? trim($enquiryTitle) : trim($enquirySlug);
                                     $enquiryMessage = 'I am interested in the package: ' . $enquiryTitle . ' (' . trim($enquirySlug) . ').';
+                                } elseif (is_string($enquiryQuery['offer_destination'] ?? null) && is_string($enquiryQuery['offer'] ?? null)) {
+                                    $offerDestination = trim($enquiryQuery['offer_destination']);
+                                    $offerName = trim($enquiryQuery['offer']);
+
+                                    if ($offerDestination !== '' && $offerName !== '' && strlen($offerDestination) <= 1024 && strlen($offerName) <= 1024) {
+                                        $enquiryMessage = 'I would like to enquire about the offer: ' . $offerName . ' (destination: ' . $offerDestination . ').';
+                                    }
                                 }
                             @endphp
                             <textarea id="contactMessage" name="message"
