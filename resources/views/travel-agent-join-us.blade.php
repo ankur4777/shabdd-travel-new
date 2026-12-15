@@ -254,7 +254,13 @@
 
                                 <div class="col-md-6">
                                     <label for="agentMobile" class="form-label">Mobile Number</label>
-                                    <input type="tel" class="form-control" id="agentMobile" name="mobile" required>
+                                    <input type="tel" class="form-control" id="agentMobile" name="mobile"
+                                        inputmode="tel" autocomplete="tel"
+                                        pattern="(?:[0-9]{10}|\+91[0-9]{10}|\+(?!91)[1-9][0-9]{7,14})"
+                                        placeholder="10 digits or +country code"
+                                        title="Enter a 10-digit Indian number or an international number with country code"
+                                        aria-describedby="agentMobileError" required>
+                                    <small id="agentMobileError" class="text-danger" aria-live="polite" hidden></small>
                                 </div>
 
                                 <div class="col-md-6">
@@ -393,10 +399,46 @@
             const form = document.getElementById('agentJoinForm');
             const note = document.getElementById('agentFormNote');
 
+            const mobile = document.getElementById('agentMobile');
+            const mobileError = document.getElementById('agentMobileError');
+
+            function validateMobile() {
+                if (!mobile || !mobileError) return;
+                // Normalize common phone formatting without silently deleting letters.
+                if (/^[+0-9() \t\u00a0-]*$/.test(mobile.value)) {
+                    const normalized = mobile.value.replace(/[() \t\u00a0-]/g, '');
+                    if (mobile.value !== normalized) mobile.value = normalized;
+                }
+                mobile.setCustomValidity('');
+                let message = '';
+                if (mobile.validity.valueMissing) {
+                    message = 'Please enter your mobile number.';
+                } else if (mobile.validity.patternMismatch) {
+                    message = 'Enter 10 digits for India (with optional +91), or + followed by 8–15 digits for an international number.';
+                }
+                mobile.setCustomValidity(message);
+                mobile.setAttribute('aria-invalid', message ? 'true' : 'false');
+                mobileError.textContent = message;
+                mobileError.hidden = !message;
+            }
+
+            if (form && mobile && mobileError) {
+                mobile.addEventListener('input', validateMobile);
+                mobile.addEventListener('blur', validateMobile);
+                mobile.addEventListener('invalid', validateMobile);
+                form.addEventListener('reset', function () {
+                    mobile.setCustomValidity('');
+                    mobile.removeAttribute('aria-invalid');
+                    mobileError.textContent = '';
+                    mobileError.hidden = true;
+                });
+            }
+
             if (form && note) {
                 form.addEventListener('submit', function (event) {
                     event.preventDefault();
 
+                    validateMobile();
                     if (!form.checkValidity()) {
                         form.reportValidity();
                         return;
