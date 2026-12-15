@@ -512,8 +512,20 @@
 
                         <div class="contact-field contact-field-full">
                             <label for="contactMessage">Message</label>
+                            @php
+                                $enquiryQuery = request()->query();
+                                $enquirySlug = $enquiryQuery['package'] ?? null;
+                                $enquiryTitle = $enquiryQuery['package_title'] ?? null;
+                                $enquiryMessage = '';
+
+                                if (is_string($enquirySlug) && trim($enquirySlug) !== '' && strlen($enquirySlug) <= 1024) {
+                                    $enquiryTitle = is_string($enquiryTitle) && trim($enquiryTitle) !== '' && strlen($enquiryTitle) <= 1024
+                                        ? trim($enquiryTitle) : trim($enquirySlug);
+                                    $enquiryMessage = 'I am interested in the package: ' . $enquiryTitle . ' (' . trim($enquirySlug) . ').';
+                                }
+                            @endphp
                             <textarea id="contactMessage" name="message"
-                                placeholder="Destination, dates, budget, travellers, and anything else we should know"></textarea>
+                                placeholder="Destination, dates, budget, travellers, and anything else we should know">{{ $enquiryMessage }}</textarea>
                         </div>
 
                         <button class="contact-submit"  type="submit">

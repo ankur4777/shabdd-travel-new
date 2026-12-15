@@ -87,7 +87,7 @@
                         @endif
                         <p class="xpkd-price-note">Per person on twin sharing</p>
 
-                        <a href="#" class="xpkd-cta-btn">Send Enquiry</a>
+                        <a href="{{ route('contact', ['package' => $selectedPackage['package_slug'], 'package_title' => $pd['package_title']]) }}" class="xpkd-cta-btn">Send Enquiry</a>
                         <a href="https://wa.me/" target="_blank" rel="noopener"
                             class="xpkd-cta-btn xpkd-cta-btn-lite">WhatsApp Expert</a>
 
@@ -251,7 +251,7 @@
                         @endif
                         <p class="xpkd-price-note">Per person on twin sharing</p>
 
-                        <a href="#" class="xpkd-cta-btn">Send Enquiry</a>
+                        <a href="{{ route('contact', ['package' => $selectedPackage['package_slug'], 'package_title' => $pd['package_title']]) }}" class="xpkd-cta-btn">Send Enquiry</a>
                         <a href="https://wa.me/" target="_blank" rel="noopener"
                             class="xpkd-cta-btn xpkd-cta-btn-lite">WhatsApp Expert</a>
 
