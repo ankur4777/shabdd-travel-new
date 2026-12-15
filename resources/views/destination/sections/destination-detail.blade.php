@@ -234,6 +234,40 @@
 
 @push('styles')
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <style>
+        .seo-dd-form .seo-dd-month-field { display: grid; gap: 7px; min-width: 0; }
+        .seo-dd-form .seo-dd-month-field [hidden] { display: none !important; }
+        .seo-dd-form .seo-dd-month-trigger {
+            display: flex; align-items: center; justify-content: space-between; gap: 8px;
+            width: 100%; min-height: 42px; padding: 0 10px; text-align: left;
+            border: 1px solid var(--dd-border); border-radius: 13px;
+            background: var(--form-accent-bg); color: var(--form-accent-color);
+            font: inherit; font-size: 0.9rem; cursor: pointer;
+        }
+        .seo-dd-form .seo-dd-month-trigger::after {
+            content: ''; width: 8px; height: 8px; flex: 0 0 8px;
+            border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+            transform: rotate(45deg); margin-right: 3px; margin-top: -4px;
+        }
+        .seo-dd-form .seo-dd-month-list {
+            max-height: min(220px, 35vh); overflow-y: auto; overscroll-behavior: contain;
+            border: 1px solid var(--dd-border, #c9d7e7); border-radius: 10px;
+            padding: 4px; background: #fff; color: #111;
+        }
+        .seo-dd-form .seo-dd-month-option {
+            display: block; width: 100%; min-height: 36px; border: 0; border-radius: 6px;
+            padding: 7px 9px; text-align: left; background: transparent; color: inherit;
+            font: inherit; font-size: 0.9rem; cursor: pointer;
+        }
+        .seo-dd-form .seo-dd-month-option[aria-selected="true"],
+        .seo-dd-form .seo-dd-month-option:hover {
+            background: color-mix(in srgb, var(--dd-primary, #2563eb) 12%, #fff);
+        }
+        .seo-dd-form .seo-dd-month-trigger:focus-visible,
+        .seo-dd-form .seo-dd-month-option:focus-visible {
+            outline: 2px solid var(--dd-primary, #2563eb); outline-offset: -2px;
+        }
+    </style>
 @endpush
 
 <section class="seo-dd" style="--dd-primary: {{ $primaryColor }};">
@@ -1069,6 +1103,114 @@
 </section>
 
 @push('scripts')
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('.seo-dd-form select[name="month"]').forEach(function (select, index) {
+                const label = select.closest('label');
+                if (!label || !label.parentNode || !select.form) return;
+
+                const id = 'seoTravelMonth-' + index;
+                const field = document.createElement('div');
+                field.className = 'seo-dd-month-field';
+                const trigger = document.createElement('button');
+                trigger.type = 'button';
+                trigger.id = id + '-trigger';
+                trigger.className = 'seo-dd-month-trigger';
+                trigger.setAttribute('aria-haspopup', 'listbox');
+                trigger.setAttribute('aria-expanded', 'false');
+                trigger.setAttribute('aria-controls', id + '-list');
+                const valueText = document.createElement('span');
+                valueText.id = id + '-value';
+                trigger.appendChild(valueText);
+                trigger.setAttribute('aria-labelledby', id + '-label ' + valueText.id);
+
+                const list = document.createElement('div');
+                list.id = id + '-list';
+                list.className = 'seo-dd-month-list';
+                list.setAttribute('role', 'listbox');
+                list.setAttribute('aria-labelledby', id + '-label');
+                list.hidden = true;
+                const options = Array.from(select.options).map(function (option, optionIndex) {
+                    const item = document.createElement('button');
+                    item.type = 'button';
+                    item.className = 'seo-dd-month-option';
+                    item.setAttribute('role', 'option');
+                    item.tabIndex = -1;
+                    item.disabled = option.disabled;
+                    item.textContent = option.textContent;
+                    item.addEventListener('click', function () {
+                        select.selectedIndex = optionIndex;
+                        select.dispatchEvent(new Event('input', { bubbles: true }));
+                        select.dispatchEvent(new Event('change', { bubbles: true }));
+                        sync();
+                        close(true);
+                    });
+                    list.appendChild(item);
+                    return item;
+                });
+                function sync() {
+                    const selected = select.selectedIndex;
+                    valueText.textContent = select.options[selected]?.textContent || 'Select month';
+                    options.forEach((item, i) => item.setAttribute('aria-selected', String(i === selected)));
+                }
+                function close(restoreFocus = false) {
+                    list.hidden = true;
+                    trigger.setAttribute('aria-expanded', 'false');
+                    if (restoreFocus) trigger.focus();
+                }
+                function open() {
+                    sync();
+                    list.hidden = false;
+                    trigger.setAttribute('aria-expanded', 'true');
+                    const selected = options[select.selectedIndex];
+                    (selected && !selected.disabled ? selected : options.find(item => !item.disabled))?.focus();
+                }
+                trigger.addEventListener('click', () => list.hidden ? open() : close(true));
+                trigger.addEventListener('keydown', function (event) {
+                    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+                        event.preventDefault();
+                        open();
+                    }
+                });
+                list.addEventListener('keydown', function (event) {
+                    const enabled = options.filter(item => !item.disabled);
+                    const current = enabled.indexOf(document.activeElement);
+                    let next;
+                    if (event.key === 'ArrowDown') next = Math.min(current + 1, enabled.length - 1);
+                    else if (event.key === 'ArrowUp') next = Math.max(current - 1, 0);
+                    else if (event.key === 'Home') next = 0;
+                    else if (event.key === 'End') next = enabled.length - 1;
+                    else if (event.key === 'Escape') {
+                        event.preventDefault();
+                        event.stopPropagation();
+                        close(true);
+                        return;
+                    } else return;
+                    event.preventDefault();
+                    enabled[next]?.focus();
+                });
+                document.addEventListener('click', function (event) {
+                    if (!field.contains(event.target)) close();
+                });
+                field.addEventListener('focusout', function (event) {
+                    if (!field.contains(event.relatedTarget)) close();
+                });
+                select.addEventListener('change', sync);
+                select.form.addEventListener('reset', () => requestAnimationFrame(function () { sync(); close(); }));
+                sync();
+
+                // Keep the real select and its original name/values for form submission and no-JS fallback.
+                label.parentNode.insertBefore(field, label);
+                field.appendChild(label);
+                field.appendChild(select);
+                label.id = id + '-label';
+                label.htmlFor = trigger.id;
+                field.appendChild(trigger);
+                field.appendChild(list);
+                select.hidden = true;
+            });
+        });
+    </script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script>
         const destinationFilterOffcanvas = document.getElementById('dfFilterOffcanvas');
