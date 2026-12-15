@@ -354,30 +354,72 @@
             overflow: hidden;
             border-radius: 8px;
             border: 1px solid rgba(17, 17, 17, 0.08);
-            background:
-                linear-gradient(135deg, rgba(255, 59, 48, 0.1), rgba(31, 143, 95, 0.1)),
-                url("{{ asset('images/indian-traveller.png') }}") right bottom/contain no-repeat,
-                #f6f6f6;
-            min-height: 210px;
+            background: linear-gradient(135deg, #fff0ee, #edf5f0);
             padding: 20px;
             display: flex;
-            align-items: flex-start;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 16px;
         }
 
         .contact-map-copy {
-            max-width: 260px;
+            flex: 1 1 220px;
+            min-width: 0;
+            margin: 0;
+            display: grid;
+            gap: 10px;
+            overflow-wrap: anywhere;
         }
 
         .contact-map-copy strong {
             display: block;
-            margin-bottom: 6px;
+            color: #172033;
             font-size: 1.05rem;
             font-weight: 900;
         }
 
         .contact-map-copy span {
-            color: rgba(17, 17, 17, 0.62);
+            display: block;
+            color: #475569;
             line-height: 1.6;
+        }
+
+        .contact-map-copy a {
+            justify-self: start;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            max-width: 100%;
+            min-height: 44px;
+            padding: 8px 12px;
+            border: 1px solid #a31b16;
+            border-radius: 8px;
+            background: #fff;
+            color: #a31b16;
+            font-size: .875rem;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .contact-map-copy a:hover {
+            background: #a31b16;
+            color: #fff;
+        }
+
+        .contact-map-copy a:focus-visible {
+            outline: 2px solid #172033;
+            outline-offset: 3px;
+        }
+
+        .contact-map-image {
+            display: block;
+            flex: 0 1 120px;
+            width: 120px;
+            max-width: 100%;
+            height: 160px;
+            object-fit: contain;
+            object-position: center bottom;
+            margin-inline: auto;
         }
 
         @media (max-width: 991.98px) {
@@ -585,9 +627,10 @@
                         <p class="contact-map-copy">
                             <strong>Ghaziabad office</strong>
                             <span>H.No. 232, Gali No. 14, Gulab Vatika, Loni, Ghaziabad, Uttar Pradesh 201102</span>
-                            <a href="https://www.google.com/maps/search/?api=1&amp;query=232%20Gali%2014%20Gulab%20Vatika%20Loni%20Ghaziabad%20201102" target="_blank" rel="noopener noreferrer">View on Google Maps</a>
+                            <a href="https://www.google.com/maps/search/?api=1&amp;query=232%20Gali%2014%20Gulab%20Vatika%20Loni%20Ghaziabad%20201102" target="_blank" rel="noopener noreferrer"><i class="bi bi-geo-alt" aria-hidden="true"></i> View on Google Maps</a>
                             <span>Send the destination, travel month, number of travellers, and preferred budget.</span>
                         </p>
+                        <img class="contact-map-image" src="{{ asset('images/indian-traveller.png') }}" alt="" loading="lazy" width="120" height="160">
                     </div>
                 </aside>
             </div>
