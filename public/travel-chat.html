@@ -1,7 +1,41 @@
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Shabdd Travels chat</title>
-<style>body{margin:0;font:16px system-ui,sans-serif;background:#f8fafc;color:#172033}p{margin:16px}</style></head>
-<body><p>Travel assistance</p>
-<script src="https://chatbot.shabddtechnology.in/widget/loader.js" data-widget-key="WGT_JD24PH62NYEKX73M"></script>
+<style>
+body{margin:0;font:16px system-ui,sans-serif;background:#f8fafc;color:#172033}
+.travel-assistance{margin:16px;padding:16px;border:1px solid #d8dde4;border-radius:12px;background:white;overflow-wrap:anywhere}
+h1{font-size:1.1rem;margin:0 0 12px}p{margin:0 0 12px;line-height:1.5}
+.travel-assistance a{display:inline-block;color:#a31b16;font-weight:600;padding:8px 0;margin-right:12px}
+.travel-assistance a:focus-visible{outline:2px solid #a31b16;outline-offset:3px}
+</style></head>
+<body>
+<main class="travel-assistance" aria-labelledby="travel-assistance-title">
+    <h1 id="travel-assistance-title">Shabdd Travels Assistant</h1>
+    <p id="travel-chat-status" role="status" aria-live="polite">If the chat button does not appear, please contact our travel team below.</p>
+    <a href="https://wa.me/919643305791" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+    <a href="/contact" target="_blank" rel="noopener noreferrer">Contact Us</a>
+</main>
+<script>
+(() => {
+    const status = document.getElementById('travel-chat-status');
+    status.textContent = 'Loading travel chat…';
+    const loader = document.createElement('script');
+    loader.src = 'https://chatbot.shabddtechnology.in/widget/loader.js';
+    loader.dataset.widgetKey = 'WGT_JD24PH62NYEKX73M';
+    loader.async = true;
+    let timeout = setTimeout(() => {
+        status.textContent = 'Chat is taking longer than expected. If the chat button does not appear, contact our travel team below.';
+    }, 10000);
+    loader.addEventListener('load', () => {
+        clearTimeout(timeout);
+        // Loading the script does not guarantee the external widget has mounted.
+        status.textContent = 'Use the chat button to start a conversation. If it does not appear, contact our travel team below.';
+    }, { once: true });
+    loader.addEventListener('error', () => {
+        clearTimeout(timeout);
+        status.textContent = 'Chat is temporarily unavailable. Please contact our travel team below.';
+    }, { once: true });
+    document.body.appendChild(loader);
+})();
+</script>
 </body></html>
