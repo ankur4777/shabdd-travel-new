@@ -365,74 +365,115 @@
 
         .contact-map {
             overflow: hidden;
-            border-radius: 8px;
-            border: 1px solid rgba(17, 17, 17, 0.08);
-            background: linear-gradient(135deg, #fff0ee, #edf5f0);
-            padding: 20px;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 59, 48, 0.13);
+            background: linear-gradient(135deg, #fff6f5, #f9fafb);
+            padding: clamp(14px, 2vw, 22px);
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
             gap: 16px;
         }
 
+        .contact-map-top {
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+            align-items: center;
+            gap: 12px;
+        }
+
         .contact-map-copy {
-            flex: 1 1 220px;
             min-width: 0;
             margin: 0;
             display: grid;
-            gap: 10px;
+            gap: 12px;
             overflow-wrap: anywhere;
         }
 
         .contact-map-copy strong {
-            display: block;
+            display: flex;
+            align-items: center;
+            gap: 8px;
             color: #172033;
-            font-size: 1.05rem;
+            font-size: 1.15rem;
             font-weight: 900;
         }
 
-        .contact-map-copy span {
-            display: block;
+        .contact-map-copy strong i {
+            color: #ff3b30;
+            flex-shrink: 0;
+        }
+
+        .contact-map-copy span,
+        .contact-map-note {
             color: #475569;
             line-height: 1.6;
         }
 
-        .contact-map-copy a {
-            justify-self: start;
-            display: inline-flex;
+        .contact-map a.contact-map-button {
+            display: flex;
             align-items: center;
-            gap: 6px;
-            max-width: 100%;
-            min-height: 44px;
-            padding: 8px 12px;
-            border: 1px solid #a31b16;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            min-height: 50px;
+            padding: 12px 14px;
+            box-sizing: border-box;
+            border: 0;
             border-radius: 8px;
-            background: #fff;
-            color: #a31b16;
-            font-size: .875rem;
-            font-weight: 700;
-            text-decoration: none;
-        }
-
-        .contact-map-copy a:hover {
-            background: #a31b16;
+            background: #ff3b30;
             color: #fff;
+            font-weight: 900;
+            text-align: center;
+            text-decoration: none;
+            box-shadow: 0 18px 42px rgba(255, 59, 48, 0.24);
         }
 
-        .contact-map-copy a:focus-visible {
+        .contact-map a.contact-map-button:hover {
+            background: #ff3b30;
+            color: #fff;
+            box-shadow: 0 18px 42px rgba(255, 59, 48, 0.32);
+        }
+
+        .contact-map a.contact-map-button:focus-visible {
             outline: 2px solid #172033;
             outline-offset: 3px;
         }
 
         .contact-map-image {
             display: block;
-            flex: 0 1 120px;
-            width: 120px;
-            max-width: 100%;
-            height: 160px;
+            width: 100%;
+            min-width: 0;
+            height: clamp(170px, 19vw, 250px);
             object-fit: contain;
             object-position: center bottom;
-            margin-inline: auto;
+            align-self: end;
+        }
+
+        .contact-map-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin: 0;
+            padding-top: 14px;
+            border-top: 1px solid rgba(17, 17, 17, 0.08);
+            font-size: .9rem;
+        }
+
+        .contact-map-note i {
+            color: #ff3b30;
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 575.98px) {
+            .contact-map-top {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .contact-map-image {
+                width: min(100%, 240px);
+                height: 200px;
+                justify-self: center;
+            }
         }
 
         @media (max-width: 991.98px) {
@@ -637,13 +678,15 @@
                     </div>
 
                     <div class="contact-map">
-                        <p class="contact-map-copy">
-                            <strong>Ghaziabad office</strong>
-                            <span>H.No. 232, Gali No. 14, Gulab Vatika, Loni, Ghaziabad, Uttar Pradesh 201102</span>
-                            <a href="https://www.google.com/maps/search/?api=1&amp;query=232%20Gali%2014%20Gulab%20Vatika%20Loni%20Ghaziabad%20201102" target="_blank" rel="noopener noreferrer"><i class="bi bi-geo-alt" aria-hidden="true"></i> View on Google Maps</a>
-                            <span>Send the destination, travel month, number of travellers, and preferred budget.</span>
-                        </p>
-                        <img class="contact-map-image" src="{{ asset('images/indian-traveller.png') }}" alt="" loading="lazy" width="120" height="160">
+                        <div class="contact-map-top">
+                            <p class="contact-map-copy">
+                                <strong><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> Ghaziabad Office</strong>
+                                <span>H.No. 232, Gali No. 14, Gulab Vatika, Loni, Ghaziabad, Uttar Pradesh 201102</span>
+                            </p>
+                            <img class="contact-map-image" src="{{ asset('images/indian-traveller.png') }}" alt="" loading="lazy" width="240" height="250">
+                        </div>
+                        <a class="contact-map-button" href="https://www.google.com/maps/search/?api=1&amp;query=232%20Gali%2014%20Gulab%20Vatika%20Loni%20Ghaziabad%20201102" target="_blank" rel="noopener noreferrer"><i class="bi bi-geo-alt" aria-hidden="true"></i> View on Google Maps <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+                        <p class="contact-map-note"><i class="bi bi-airplane" aria-hidden="true"></i><span>Send the destination, travel month, number of travellers, and preferred budget.</span></p>
                     </div>
                 </aside>
             </div>
