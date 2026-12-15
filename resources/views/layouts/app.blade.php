@@ -64,7 +64,6 @@
 
     @yield('content')
 
-    @include('partials.travel-chat')
     @include('partials.footer')
 
     <!-- Bootstrap JS -->
@@ -82,7 +81,6 @@
     <script src="{{ asset('js/script.js') }}" defer></script>
     @stack('scripts')
 
-    <script src="{{ asset('js/travel-chat.js') }}?v=1" defer></script>
 
 
 </body>
