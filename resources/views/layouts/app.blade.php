@@ -54,7 +54,7 @@
     <!-- Premium header styles -->
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
     @stack('styles')
-    <link rel="stylesheet" href="{{ asset('css/travel-frontend-fixes.css') }}?v=7">
+    <link rel="stylesheet" href="{{ asset('css/travel-frontend-fixes.css') }}?v=8">
 
 </head>
 
