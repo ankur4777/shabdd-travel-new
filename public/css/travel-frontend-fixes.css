@@ -28,6 +28,26 @@
 .st-hero .st-hero-btn-outline:focus-visible { outline: 3px solid #172033; outline-offset: 3px; }
 .st-header .st-navbar { background: #fff !important; }
 .st-header .st-navlink { color: #172033 !important; }
+/* Dark wine accent for the Plan My Trip CTA only. */
+.st-header .st-nav-actions .st-cta,
+.st-header .st-mobile-drawer .st-mobile-pill-plan {
+    background: #641c34 !important;
+    border-color: #641c34 !important;
+    color: #fff !important;
+}
+.st-header .st-nav-actions .st-cta:hover,
+.st-header .st-mobile-drawer .st-mobile-pill-plan:hover {
+    background: #802943 !important;
+    border-color: #802943 !important;
+    color: #fff !important;
+    box-shadow: 0 8px 20px rgba(100, 28, 52, .22);
+    filter: none;
+}
+.st-header .st-nav-actions .st-cta:focus-visible,
+.st-header .st-mobile-drawer .st-mobile-pill-plan:focus-visible {
+    outline: 2px solid #641c34;
+    outline-offset: 3px;
+}
 /* Original brand asset: preserve its ratio and reserve space at each breakpoint. */
 .st-header .st-navbar .st-brand img {
     width: 135px;
