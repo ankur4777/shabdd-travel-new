@@ -64,7 +64,7 @@
     <div class="st-nav-shell">
         <nav class="st-navbar navbar navbar-expand-xl" id="stNavbar">
             <div class="container st-nav-inner">
-                <a class="st-brand navbar-brand" href="/">
+                <a class="st-brand navbar-brand" href="{{ route('home') }}" aria-label="Shabdd Travels home">
                     <img src="{{ asset('images/header-logo.png') }}" alt="SHABDD TRAVEL logo">
                     <span class="st-brand-copy st-desktop-only">
                         <span class="st-brand-kicker">Luxury Travel Platform</span>

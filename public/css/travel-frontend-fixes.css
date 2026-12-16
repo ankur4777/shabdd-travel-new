@@ -28,6 +28,18 @@
 .st-hero .st-hero-btn-outline:focus-visible { outline: 3px solid #172033; outline-offset: 3px; }
 .st-header .st-navbar { background: #fff !important; }
 .st-header .st-navlink { color: #172033 !important; }
+/* Original brand asset: preserve its ratio and reserve space at each breakpoint. */
+.st-header .st-navbar .st-brand img {
+    width: 135px;
+    max-width: 100%;
+    height: auto;
+    margin-left: 0;
+    display: block;
+    object-fit: contain;
+}
+@media (max-width: 991.98px) {
+    .st-header .st-navbar .st-brand img { width: 110px; }
+}
 .st-header .st-navlink:focus-visible,
 .st-header .st-mobile-pill:focus-visible { outline: 2px solid #172033; outline-offset: 3px; }
 @media (min-width: 992px) {
@@ -51,7 +63,7 @@
 }
 @media (min-width: 992px) and (max-width: 1199.98px) {
     .st-header .st-navlink-icon { display: none !important; }
-    .st-header .st-brand img { width: 90px; }
+    .st-header .st-navbar .st-brand img { width: 108px; }
 }
 @media (max-width: 991.98px) {
     .st-header .st-desktop-only { display: none !important; }
