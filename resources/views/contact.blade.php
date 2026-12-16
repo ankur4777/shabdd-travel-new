@@ -420,18 +420,18 @@
             box-sizing: border-box;
             border: 0;
             border-radius: 8px;
-            background: #ff3b30;
+            background: #16803c;
             color: #fff;
             font-weight: 900;
             text-align: center;
             text-decoration: none;
-            box-shadow: 0 18px 42px rgba(255, 59, 48, 0.24);
+            box-shadow: 0 18px 42px rgba(22, 128, 60, 0.24);
         }
 
         .contact-map a.contact-map-button:hover {
-            background: #ff3b30;
+            background: #116530;
             color: #fff;
-            box-shadow: 0 18px 42px rgba(255, 59, 48, 0.32);
+            box-shadow: 0 18px 42px rgba(22, 128, 60, 0.32);
         }
 
         .contact-map a.contact-map-button:focus-visible {
