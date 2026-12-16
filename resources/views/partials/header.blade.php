@@ -44,7 +44,7 @@
                     <span class="st-topbar-icon" aria-hidden="true"><i class="bi bi-person-plus"></i></span>
                     <span>Travel Agent Join Us</span>
                 </a>
-                <a href="#" class="st-utility-link st-offers-link">
+                <a href="{{ route('home') }}#offers" class="st-utility-link st-offers-link">
                     <span class="st-topbar-icon" aria-hidden="true"><i class="bi bi-tags"></i></span>
                     <span>Offers</span>
                     <span class="st-badge">3</span>

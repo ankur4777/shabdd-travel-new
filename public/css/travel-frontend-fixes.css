@@ -143,6 +143,11 @@
 
 /* Audit follow-up: ensure listing anchors clear the sticky navigation. */
 #trip-packages { scroll-margin-top: 110px; }
+/* Keep the offers anchor visible beneath the fixed navigation. */
+#offers { scroll-margin-top: 110px; }
+@media (prefers-reduced-motion: no-preference) {
+    html:has(#offers:target) { scroll-behavior: smooth; }
+}
 .family-trip-hero .honeymoon-title, .family-trip-hero .honeymoon-desc { color: #172033; }
 
 .travel-catalog-filters { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:12px; align-items:end; background:#fff; border:1px solid #e4e7ec; border-radius:14px; padding:16px; margin:0 0 22px; }
