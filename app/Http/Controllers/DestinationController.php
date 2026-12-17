@@ -578,7 +578,49 @@ class DestinationController extends Controller
                 ->get();
         }
 
-        return view('destination.package-fallback', compact('package', 'location', 'duration', 'relatedPackages'));
+        // Use only a named destination profile; never borrow an unrelated city's guide.
+        $profiles = $this->destinationProfiles();
+        $profileKey = null;
+        $identity = collect([$package->city, $package->state, $package->country, $package->slug, $package->title])
+            ->map(fn ($value) => Str::slug((string) $value))
+            ->filter();
+        foreach ($identity as $value) {
+            if (isset($profiles[$value])) {
+                $profileKey = $value;
+                break;
+            }
+        }
+        if ($profileKey === null) {
+            $matches = collect(array_keys($profiles))->filter(fn ($key) =>
+                $identity->contains(fn ($value) => str_contains('-' . $value . '-', '-' . $key . '-'))
+            )->values();
+            if ($matches->count() === 1) {
+                $profileKey = $matches->first();
+            }
+        }
+        $guide = $profileKey !== null ? $profiles[$profileKey] : [];
+        $guideName = $profileKey !== null ? Str::headline($profileKey) : ($city ?: ($country ?: $package->title));
+
+        $guidePhotos = collect();
+        if ($profileKey === 'dubai') {
+            $guidePhotos = collect([
+                ['url' => 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1200&q=80', 'caption' => 'Dubai city skyline'],
+                ['url' => asset('images/dubai.jpg'), 'caption' => 'Dubai desert landscape'],
+            ]);
+        } else {
+            $guidePhotos = collect($package->detail_gallery ?? [])
+                ->map(fn ($image) => is_array($image) ? ($image['image'] ?? $image['path'] ?? $image['url'] ?? null) : $image)
+                ->prepend($package->image)
+                ->filter(fn ($image) => is_string($image) && trim($image) !== '')
+                ->unique()
+                ->take(6)
+                ->map(fn ($image) => ['url' => $this->mediaUrl($image), 'caption' => $guideName . ' package photo'])
+                ->values();
+        }
+
+        return view('destination.package-fallback', compact(
+            'package', 'location', 'duration', 'relatedPackages', 'guide', 'guideName', 'guidePhotos'
+        ));
     }
 
     private function resolveDestinationForPackage(Package $package): ?Destination
