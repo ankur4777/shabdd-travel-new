@@ -292,7 +292,7 @@ class DomesticTourController extends Controller
                 'heroSubtitle' => 'Bright, breezy packages for school holidays, long weekends, and easy summer breaks.',
                 'heroHighlight' => 'Perfect for families, friends, and cool hill-station escapes.',
                 'heroBadge' => 'Summer pick',
-                'heroImage' => asset('images/all-domestic-hero.jpg'),
+                'heroImage' => asset('images/domestic-all-place.png'),
                 'accent' => '#f97316',
                 'accentSoft' => 'rgba(249, 115, 22, 0.16)',
                 'accentGlow' => 'rgba(14, 165, 233, 0.18)',

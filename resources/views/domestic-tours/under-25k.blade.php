@@ -21,21 +21,21 @@
             'name' => 'Aarti Sharma',
             'destination' => 'Kerala',
             'rating' => 5,
-            'image' => asset('images/user1.jpg'),
+            'image' => asset('images/testimonial-avatar.svg'),
             'review' => 'The package felt far more premium than the price. Transfers were smooth, the hotel was comfortable, and the itinerary was perfect for our family.',
         ],
         [
             'name' => 'Rohan Mehta',
             'destination' => 'Manali',
             'rating' => 5,
-            'image' => asset('images/user2.jpg'),
+            'image' => asset('images/testimonial-avatar.svg'),
             'review' => 'Exactly what we wanted for a quick mountain escape. Great value, clear inclusions, and no stress during the trip.',
         ],
         [
             'name' => 'Sneha Verma',
             'destination' => 'Goa',
             'rating' => 5,
-            'image' => asset('images/user1.jpg'),
+            'image' => asset('images/testimonial-avatar.svg'),
             'review' => 'Budget-friendly without feeling basic. The team helped us pick the right package and the stay exceeded our expectations.',
         ],
     ];
@@ -811,8 +811,7 @@
                     @foreach($testimonials as $testimonial)
                         <article class="budget25-testimonial-card">
                             <div class="budget25-testimonial-card__top">
-                                <img src="{{ $testimonial['image'] }}" alt="{{ $testimonial['name'] }}" loading="lazy"
-                                    onerror="this.src='https://ui-avatars.com/api/?name={{ urlencode($testimonial['name']) }}&background=0f766e&color=ffffff'">
+                                <img src="{{ $testimonial['image'] }}" alt="" loading="lazy" width="62" height="62">
                                 <div>
                                     <h3>{{ $testimonial['name'] }}</h3>
                                     <p>{{ $testimonial['destination'] }}</p>
