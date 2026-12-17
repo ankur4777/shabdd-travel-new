@@ -608,14 +608,31 @@ class DestinationController extends Controller
                 ['url' => asset('images/dubai.jpg'), 'caption' => 'Dubai desert landscape'],
             ]);
         } else {
+            // Reuse the existing destination seeder's photo references for known guides.
+            $guideImages = [
+                'santorini' => 'https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=1200&q=80',
+                'bali' => 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=1200&q=80',
+                'maldives' => 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=1200&q=80',
+                'kashmir' => 'https://images.unsplash.com/photo-1548013146-72479768bada?w=1200&q=80',
+                'switzerland' => 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80',
+                'thailand' => 'https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?w=1200&q=80',
+                'goa' => 'https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=1200&q=80',
+            ];
+
             $guidePhotos = collect($package->detail_gallery ?? [])
                 ->map(fn ($image) => is_array($image) ? ($image['image'] ?? $image['path'] ?? $image['url'] ?? null) : $image)
                 ->prepend($package->image)
                 ->filter(fn ($image) => is_string($image) && trim($image) !== '')
                 ->unique()
                 ->take(6)
-                ->map(fn ($image) => ['url' => $this->mediaUrl($image), 'caption' => $guideName . ' package photo'])
+                ->map(fn ($image) => ['url' => $this->mediaUrl($image), 'caption' => 'Package gallery photo'])
                 ->values();
+
+            if (isset($guideImages[$profileKey])) {
+                $guidePhotos = $guidePhotos
+                    ->prepend(['url' => $guideImages[$profileKey], 'caption' => $guideName . ' destination photo'])
+                    ->unique('url')->take(6)->values();
+            }
         }
 
         return view('destination.package-fallback', compact(
@@ -644,7 +661,6 @@ class DestinationController extends Controller
         }
 
         return $destinations
-            ->filter(fn (Destination $destination) => $this->packageDestinationMatchScore($package, $destination) > 0)
             ->sortByDesc(fn(Destination $destination) => $this->packageDestinationMatchScore($package, $destination))
             ->first();
     }
