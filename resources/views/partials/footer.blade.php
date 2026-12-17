@@ -188,11 +188,6 @@ CSS FILE: footer.css  (link in your layout head)
                 </a>
 
                 <div class="st-footer-bottom-right d-flex align-items-center justify-content-end flex-wrap gap-3 ms-auto mw-100">
-                    {{-- Copyright --}}
-                    <p class="st-footer-copy">
-                        &copy; {{ date('Y') }} SHABDD.com All rights reserved.
-                    </p>
-
                     {{-- Social icons: only configured HTTPS profiles are clickable. --}}
                     <div class="st-footer-bottom-social d-flex align-items-center flex-wrap gap-2" role="group" aria-label="Social media">
                         @foreach($footerSocialProfiles as $index => [$label, $url, $image])
@@ -207,6 +202,11 @@ CSS FILE: footer.css  (link in your layout head)
                             @endif
                         @endforeach
                     </div>
+
+                    {{-- Copyright --}}
+                    <p class="st-footer-copy">
+                        &copy; {{ date('Y') }} SHABDD.com All rights reserved.
+                    </p>
                 </div>
 
             </div>
