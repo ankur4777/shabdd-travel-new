@@ -513,9 +513,7 @@ class DestinationController extends Controller
             ->firstOrFail();
         $destination = $this->resolveDestinationForPackage($package);
 
-        if ($destination === null) {
-            return $this->packageFallback($package);
-        }
+        abort_if($destination === null, 404);
 
         $destinationProfile = $this->buildDestinationProfile($destination);
         $selectedPackage = $this->normalizeAdminPackageForDestination($package, $destination);
@@ -538,105 +536,6 @@ class DestinationController extends Controller
             'destinationPackages',
             'selectedPackage',
             'packagePageData'
-        ));
-    }
-
-    private function packageFallback(Package $package): View
-    {
-        $city = trim((string) $package->city);
-        $country = trim((string) $package->country);
-        $style = trim((string) $package->travel_style);
-        $type = trim((string) $package->type);
-        $location = collect([$city, $country])->filter()->unique(fn ($value) => Str::lower($value))->implode(', ');
-        $duration = trim((string) $package->duration_text);
-        if ($duration === '' && (int) $package->days > 0) {
-            $duration = (int) $package->days . ' days';
-        }
-
-        $relatedPackages = collect();
-        if ($city !== '' || $country !== '' || ($style !== '' && $type !== '')) {
-            $relatedPackages = Package::query()
-                ->where('id', '!=', $package->getKey())
-                ->whereNotNull('slug')
-                ->where('slug', '!=', '')
-                ->where(function ($query) use ($city, $country, $style, $type) {
-                    if ($city !== '') {
-                        $query->orWhereRaw('LOWER(TRIM(city)) = ?', [Str::lower($city)]);
-                    }
-                    if ($country !== '') {
-                        $query->orWhereRaw('LOWER(TRIM(country)) = ?', [Str::lower($country)]);
-                    }
-                    if ($style !== '' && $type !== '') {
-                        $query->orWhere(function ($similar) use ($style, $type) {
-                            $similar->whereRaw('LOWER(TRIM(travel_style)) = ?', [Str::lower($style)])
-                                ->whereRaw('LOWER(TRIM(type)) = ?', [Str::lower($type)]);
-                        });
-                    }
-                })
-                ->latest()
-                ->limit(3)
-                ->get();
-        }
-
-        // Use only a named destination profile; never borrow an unrelated city's guide.
-        $profiles = $this->destinationProfiles();
-        $profileKey = null;
-        $identity = collect([$package->city, $package->state, $package->country, $package->slug, $package->title])
-            ->map(fn ($value) => Str::slug((string) $value))
-            ->filter();
-        foreach ($identity as $value) {
-            if (isset($profiles[$value])) {
-                $profileKey = $value;
-                break;
-            }
-        }
-        if ($profileKey === null) {
-            $matches = collect(array_keys($profiles))->filter(fn ($key) =>
-                $identity->contains(fn ($value) => str_contains('-' . $value . '-', '-' . $key . '-'))
-            )->values();
-            if ($matches->count() === 1) {
-                $profileKey = $matches->first();
-            }
-        }
-        $guide = $profileKey !== null ? $profiles[$profileKey] : [];
-        $guideName = $profileKey !== null ? Str::headline($profileKey) : ($city ?: ($country ?: $package->title));
-
-        $guidePhotos = collect();
-        if ($profileKey === 'dubai') {
-            $guidePhotos = collect([
-                ['url' => 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1200&q=80', 'caption' => 'Dubai city skyline'],
-                ['url' => asset('images/dubai.jpg'), 'caption' => 'Dubai desert landscape'],
-            ]);
-        } else {
-            // Reuse the existing destination seeder's photo references for known guides.
-            $guideImages = [
-                'santorini' => 'https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=1200&q=80',
-                'bali' => 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=1200&q=80',
-                'maldives' => 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=1200&q=80',
-                'kashmir' => 'https://images.unsplash.com/photo-1548013146-72479768bada?w=1200&q=80',
-                'switzerland' => 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80',
-                'thailand' => 'https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?w=1200&q=80',
-                'goa' => 'https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=1200&q=80',
-            ];
-
-            $guidePhotos = collect($package->detail_gallery ?? [])
-                ->map(fn ($image) => is_array($image) ? ($image['image'] ?? $image['path'] ?? $image['url'] ?? null) : $image)
-                ->prepend($package->image)
-                ->filter(fn ($image) => is_string($image) && trim($image) !== '')
-                ->unique()
-                ->take(6)
-                ->map(fn ($image) => ['url' => $this->mediaUrl($image), 'caption' => 'Package gallery photo'])
-                ->values();
-
-            if (isset($guideImages[$profileKey])) {
-                $guidePhotos = $guidePhotos
-                    ->prepend(['url' => $guideImages[$profileKey], 'caption' => $guideName . ' destination photo'])
-                    ->unique('url')->take(6)->values();
-            }
-        }
-
-        return view('destination.package-fallback', compact(
-            'package', 'location', 'duration', 'relatedPackages', 'guide', 'guideName', 'guidePhotos'
         ));
     }
 
