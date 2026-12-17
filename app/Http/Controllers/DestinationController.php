@@ -513,7 +513,9 @@ class DestinationController extends Controller
             ->firstOrFail();
         $destination = $this->resolveDestinationForPackage($package);
 
-        abort_if($destination === null, 404);
+        if ($destination === null) {
+            return $this->packageFallback($package);
+        }
 
         $destinationProfile = $this->buildDestinationProfile($destination);
         $selectedPackage = $this->normalizeAdminPackageForDestination($package, $destination);
@@ -539,6 +541,46 @@ class DestinationController extends Controller
         ));
     }
 
+    private function packageFallback(Package $package): View
+    {
+        $city = trim((string) $package->city);
+        $country = trim((string) $package->country);
+        $style = trim((string) $package->travel_style);
+        $type = trim((string) $package->type);
+        $location = collect([$city, $country])->filter()->unique(fn ($value) => Str::lower($value))->implode(', ');
+        $duration = trim((string) $package->duration_text);
+        if ($duration === '' && (int) $package->days > 0) {
+            $duration = (int) $package->days . ' days';
+        }
+
+        $relatedPackages = collect();
+        if ($city !== '' || $country !== '' || ($style !== '' && $type !== '')) {
+            $relatedPackages = Package::query()
+                ->where('id', '!=', $package->getKey())
+                ->whereNotNull('slug')
+                ->where('slug', '!=', '')
+                ->where(function ($query) use ($city, $country, $style, $type) {
+                    if ($city !== '') {
+                        $query->orWhereRaw('LOWER(TRIM(city)) = ?', [Str::lower($city)]);
+                    }
+                    if ($country !== '') {
+                        $query->orWhereRaw('LOWER(TRIM(country)) = ?', [Str::lower($country)]);
+                    }
+                    if ($style !== '' && $type !== '') {
+                        $query->orWhere(function ($similar) use ($style, $type) {
+                            $similar->whereRaw('LOWER(TRIM(travel_style)) = ?', [Str::lower($style)])
+                                ->whereRaw('LOWER(TRIM(type)) = ?', [Str::lower($type)]);
+                        });
+                    }
+                })
+                ->latest()
+                ->limit(3)
+                ->get();
+        }
+
+        return view('destination.package-fallback', compact('package', 'location', 'duration', 'relatedPackages'));
+    }
+
     private function resolveDestinationForPackage(Package $package): ?Destination
     {
         $destinations = Destination::query()
@@ -560,6 +602,7 @@ class DestinationController extends Controller
         }
 
         return $destinations
+            ->filter(fn (Destination $destination) => $this->packageDestinationMatchScore($package, $destination) > 0)
             ->sortByDesc(fn(Destination $destination) => $this->packageDestinationMatchScore($package, $destination))
             ->first();
     }
