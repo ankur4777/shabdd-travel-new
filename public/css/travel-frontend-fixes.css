@@ -131,6 +131,28 @@
     .st-mobile-drawer .st-mobile-pill-plan { grid-column: 1 / -1; }
 }
 .travel-inline-icon { display: inline-block; width: 1.1em; height: 1.1em; flex: 0 0 1.1em; vertical-align: -.15em; }
+
+/* Keep destination filter SVGs compact, without changing other inline icons. */
+.df-chip-group .df-chip svg.df-chip-option-icon {
+    display: inline-block;
+    width: 14px !important;
+    height: 14px !important;
+    min-width: 14px;
+    max-width: 14px;
+    flex: 0 0 14px;
+    vertical-align: middle;
+}
+.df-chip-group {
+    min-width: 0;
+}
+.df-chip-group .df-chip {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
 /* Floating icon-only chat launcher; stay below navigation and modal overlays. */
 .travel-chat-section {
     position: fixed;
