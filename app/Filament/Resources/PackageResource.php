@@ -142,6 +142,19 @@ class PackageResource extends Resource
                             ->label('Trending')
                             ->helperText('Show this package in the homepage trending packages section.'),
 
+                        Toggle::make('summer_vacation_special')
+                            ->label('Summer Vacation Special')
+                            ->default(false)
+                            ->helperText('Show this domestic package on the summer specials page.'),
+                        Toggle::make('winter_vacation_special')
+                            ->label('Winter Vacation Special')
+                            ->default(false)
+                            ->helperText('Show this domestic package on the winter specials page.'),
+                        Toggle::make('monsoon_special')
+                            ->label('Monsoon Special')
+                            ->default(false)
+                            ->helperText('Show this domestic package on the monsoon specials page.'),
+
                     ])
                     ->columns(2),
 
