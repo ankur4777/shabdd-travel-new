@@ -182,24 +182,26 @@ CSS FILE: footer.css  (link in your layout head)
             <div class="st-footer-divider"></div>
             <div class="st-footer-bottom-inner">
 
-                {{-- Logo --}}
-                <a href="{{ url('/') }}" class="st-footer-brand">
-                    <img src="{{ asset('images/footer-logo.png') }}" alt="SHABDD" class="st-footer-logo">
-                </a>
+                <div class="st-footer-bottom-left d-flex align-items-center flex-wrap gap-3 mw-100">
+                    {{-- Logo --}}
+                    <a href="{{ url('/') }}" class="st-footer-brand">
+                        <img src="{{ asset('images/footer-logo.png') }}" alt="SHABDD" class="st-footer-logo">
+                    </a>
 
-                {{-- Social icons: only configured HTTPS profiles are clickable. --}}
-                <div class="st-footer-bottom-social d-flex align-items-center flex-wrap gap-2" role="group" aria-label="Social media">
-                    @foreach($footerSocialProfiles as $index => [$label, $url, $image])
-                        @if(isset($socialLinks[$index]))
-                            <a href="{{ $url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $label }}" title="{{ $label }}" class="d-inline-flex align-items-center justify-content-center rounded-circle bg-white p-1">
-                                <img src="{{ asset('footericon/' . $image) }}" alt="" width="24" height="24" class="object-fit-contain">
-                            </a>
-                        @else
-                            <span role="img" aria-label="{{ $label }} (profile link not configured)" title="{{ $label }} — profile link not configured" class="d-inline-flex align-items-center justify-content-center rounded-circle bg-white p-1">
-                                <img src="{{ asset('footericon/' . $image) }}" alt="" width="24" height="24" class="object-fit-contain">
-                            </span>
-                        @endif
-                    @endforeach
+                    {{-- Social icons: only configured HTTPS profiles are clickable. --}}
+                    <div class="st-footer-bottom-social d-flex align-items-center flex-wrap gap-2" role="group" aria-label="Social media">
+                        @foreach($footerSocialProfiles as $index => [$label, $url, $image])
+                            @if(isset($socialLinks[$index]))
+                                <a href="{{ $url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $label }}" title="{{ $label }}" class="d-inline-flex align-items-center justify-content-center rounded-circle bg-white p-1">
+                                    <img src="{{ asset('footericon/' . $image) }}" alt="" width="24" height="24" class="object-fit-contain">
+                                </a>
+                            @else
+                                <span role="img" aria-label="{{ $label }} (profile link not configured)" title="{{ $label }} — profile link not configured" class="d-inline-flex align-items-center justify-content-center rounded-circle bg-white p-1">
+                                    <img src="{{ asset('footericon/' . $image) }}" alt="" width="24" height="24" class="object-fit-contain">
+                                </span>
+                            @endif
+                        @endforeach
+                    </div>
                 </div>
 
                 {{-- Copyright --}}
