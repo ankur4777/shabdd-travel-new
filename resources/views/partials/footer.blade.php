@@ -145,14 +145,14 @@ CSS FILE: footer.css  (link in your layout head)
 
                 {{-- Show only confirmed, configured social profiles. --}}
                 @php
-                    $socialLinks = [
+                    $footerSocialProfiles = [
                         ['Facebook', config('travel.social.facebook'), 'facebook.png'],
                         ['Instagram', config('travel.social.instagram'), 'instagram.png'],
                         ['X.com', config('travel.social.x'), 'x.com.png'],
                         ['LinkedIn', config('travel.social.linkedin'), 'linkedin.png'],
                         ['YouTube', config('travel.social.youtube'), 'youtub.png'],
                     ];
-                    $socialLinks = array_filter($socialLinks, static function ($link) {
+                    $socialLinks = array_filter($footerSocialProfiles, static function ($link) {
                         return is_string($link[1]) && filter_var($link[1], FILTER_VALIDATE_URL)
                             && parse_url($link[1], PHP_URL_SCHEME) === 'https';
                     });
@@ -186,6 +186,21 @@ CSS FILE: footer.css  (link in your layout head)
                 <a href="{{ url('/') }}" class="st-footer-brand">
                     <img src="{{ asset('images/footer-logo.png') }}" alt="SHABDD" class="st-footer-logo">
                 </a>
+
+                {{-- Social icons: only configured HTTPS profiles are clickable. --}}
+                <div class="st-footer-bottom-social d-flex align-items-center flex-wrap gap-2" role="group" aria-label="Social media">
+                    @foreach($footerSocialProfiles as $index => [$label, $url, $image])
+                        @if(isset($socialLinks[$index]))
+                            <a href="{{ $url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $label }}" title="{{ $label }}" class="d-inline-flex align-items-center justify-content-center rounded-circle bg-white p-1">
+                                <img src="{{ asset('footericon/' . $image) }}" alt="" width="24" height="24" class="object-fit-contain">
+                            </a>
+                        @else
+                            <span role="img" aria-label="{{ $label }} (profile link not configured)" title="{{ $label }} — profile link not configured" class="d-inline-flex align-items-center justify-content-center rounded-circle bg-white p-1">
+                                <img src="{{ asset('footericon/' . $image) }}" alt="" width="24" height="24" class="object-fit-contain">
+                            </span>
+                        @endif
+                    @endforeach
+                </div>
 
                 {{-- Copyright --}}
                 <p class="st-footer-copy">
