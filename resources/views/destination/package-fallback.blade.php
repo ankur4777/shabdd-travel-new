@@ -49,6 +49,79 @@
             </div>
         </aside>
     </div>
+    {{-- Destination inspiration, not confirmed package inclusions. --}}
+    @if($guidePhotos->isNotEmpty())
+        <section class="mt-5" aria-labelledby="fallback-gallery-title">
+            <h2 id="fallback-gallery-title" class="h3 mb-4">Explore {{ $guideName }} in photos</h2>
+            <div class="row g-3">
+                @foreach($guidePhotos as $photo)
+                    <div class="col-12 col-sm-6 {{ $guidePhotos->count() > 2 ? 'col-lg-4' : '' }}">
+                        <figure class="border rounded-4 overflow-hidden bg-white h-100 mb-0">
+                            <div class="ratio ratio-16x9 bg-light">
+                                <img src="{{ $photo['url'] }}" alt="{{ $photo['caption'] }}" loading="lazy" class="w-100 h-100 object-fit-cover">
+                            </div>
+                            <figcaption class="px-3 py-2 small text-secondary">{{ $photo['caption'] }}</figcaption>
+                        </figure>
+                    </div>
+                @endforeach
+            </div>
+        </section>
+    @endif
+
+    @if(!empty($guide['overview']))
+        <section class="mt-5" aria-labelledby="fallback-about-title">
+            <h2 id="fallback-about-title" class="h3 mb-3">About {{ $guideName }}</h2>
+            <p class="text-secondary">{{ $guide['overview'] }}</p>
+            @if(!empty($guide['best_season']))
+                <p><i class="bi bi-calendar3 me-2" aria-hidden="true"></i><strong>Suggested travel season:</strong> {{ $guide['best_season'] }}</p>
+            @endif
+        </section>
+    @endif
+
+    @if(!empty($guide['places']))
+        <section class="mt-5" aria-labelledby="fallback-places-title">
+            <h2 id="fallback-places-title" class="h3 mb-4">Best places to visit in {{ $guideName }}</h2>
+            <div class="row g-3">
+                @foreach($guide['places'] as $place)
+                    <div class="col-md-6 col-lg-4">
+                        <article class="border rounded-4 p-4 h-100 bg-white">
+                            <i class="bi bi-geo-alt fs-3 text-danger" aria-hidden="true"></i>
+                            <h3 class="h5 mt-3">{{ $place['name'] }}</h3>
+                            <p class="text-secondary">{{ $place['description'] ?? '' }}</p>
+                            @if(!empty($place['attractions']))
+                                <ul class="ps-3 mb-0">
+                                    @foreach($place['attractions'] as $attraction)
+                                        <li>{{ $attraction }}</li>
+                                    @endforeach
+                                </ul>
+                            @endif
+                        </article>
+                    </div>
+                @endforeach
+            </div>
+        </section>
+    @endif
+
+    <section class="mt-5" aria-labelledby="fallback-activities-title">
+        <h2 id="fallback-activities-title" class="h3 mb-3">Things to do in {{ $guideName }}</h2>
+        <p class="text-secondary">Ideas for personalising your trip. Activities and tickets are subject to availability and are not automatically included in the listed package price.</p>
+        <div class="row g-3">
+            @forelse(($guide['features'] ?? []) as $feature)
+                <div class="col-sm-6 col-lg-4">
+                    <article class="border rounded-4 p-3 h-100 bg-white">
+                        <i class="{{ $feature['icon'] ?? 'bi bi-compass' }} fs-3 text-danger" aria-hidden="true"></i>
+                        <h3 class="h5 mt-2">{{ $feature['title'] }}</h3>
+                        <p class="text-secondary mb-0">{{ $feature['desc'] ?? '' }}</p>
+                    </article>
+                </div>
+            @empty
+                <div class="col-12">
+                    <p>Ask our travel experts about sightseeing, local food, cultural experiences and activities suitable for your destination and travel dates.</p>
+                </div>
+            @endforelse
+        </div>
+    </section>
+
     @if($relatedPackages->isNotEmpty())
         <section class="mt-5">
             <h2 class="h3 mb-4">Related travel packages</h2>
