@@ -143,14 +143,14 @@ CSS FILE: footer.css  (link in your layout head)
                     </ul>
                 </div>
 
-                {{-- Show only confirmed, configured social profiles. --}}
+                {{-- Social profiles: render brand icons even before profile URLs are configured. --}}
                 @php
                     $footerSocialProfiles = [
-                        ['Facebook', config('travel.social.facebook'), 'facebook.png'],
-                        ['Instagram', config('travel.social.instagram'), 'instagram.png'],
-                        ['X.com', config('travel.social.x'), 'x.com.png'],
-                        ['LinkedIn', config('travel.social.linkedin'), 'linkedin.png'],
-                        ['YouTube', config('travel.social.youtube'), 'youtub.png'],
+                        ['Facebook', config('travel.social.facebook'), 'bi-facebook', '#1877F2'],
+                        ['Instagram', config('travel.social.instagram'), 'bi-instagram', '#E4405F'],
+                        ['X', config('travel.social.x'), 'bi-twitter-x', '#FFFFFF'],
+                        ['LinkedIn', config('travel.social.linkedin'), 'bi-linkedin', '#0A66C2'],
+                        ['YouTube', config('travel.social.youtube'), 'bi-youtube', '#FF0000'],
                     ];
                     $socialLinks = array_filter($footerSocialProfiles, static function ($link) {
                         return is_string($link[1]) && filter_var($link[1], FILTER_VALIDATE_URL)
@@ -160,14 +160,27 @@ CSS FILE: footer.css  (link in your layout head)
                 <div class="st-footer-col">
                     <h4 class="st-footer-col-title">Social</h4>
                     <ul class="st-footer-col-links st-footer-social-links">
-                        @forelse($socialLinks as [$label, $url, $image])
-                            <li><a href="{{ $url }}" class="st-footer-social-link" target="_blank" rel="noopener noreferrer">
-                                <span class="st-social-icon"><img src="{{ asset('footericon/' . $image) }}" alt="" class="st-social-icon-img"></span>
-                                {{ $label }}
-                            </a></li>
-                        @empty
+                        @foreach($footerSocialProfiles as $index => [$label, $url, $brandIcon, $brandColor])
+                            <li>
+                                @if(isset($socialLinks[$index]))
+                                    <a href="{{ $url }}" class="st-footer-social-link" target="_blank" rel="noopener noreferrer">
+                                @else
+                                    <span class="st-footer-social-link" style="color:rgba(255,255,255,.65); font-size:14.5px; font-weight:500;" title="{{ $label }} profile link not configured">
+                                @endif
+                                    <span class="st-social-icon" aria-hidden="true" style="color:{{ $brandColor }}; font-size:18px; line-height:1;">
+                                        <i class="bi {{ $brandIcon }}"></i>
+                                    </span>
+                                    {{ $label }}
+                                @if(isset($socialLinks[$index]))
+                                    </a>
+                                @else
+                                    </span>
+                                @endif
+                            </li>
+                        @endforeach
+                        @if(empty($socialLinks))
                             <li><a href="{{ route('contact') }}">Contact us for social channels</a></li>
-                        @endforelse
+                        @endif
                     </ul>
                 </div>
 
@@ -187,27 +200,10 @@ CSS FILE: footer.css  (link in your layout head)
                     <img src="{{ asset('images/footer-logo.png') }}" alt="SHABDD" class="st-footer-logo">
                 </a>
 
-                <div class="st-footer-bottom-right d-flex align-items-center justify-content-end flex-wrap gap-3 ms-auto mw-100">
-                    {{-- Social icons: only configured HTTPS profiles are clickable. --}}
-                    <div class="st-footer-bottom-social d-flex align-items-center flex-wrap gap-2" role="group" aria-label="Social media">
-                        @foreach($footerSocialProfiles as $index => [$label, $url, $image])
-                            @if(isset($socialLinks[$index]))
-                                <a href="{{ $url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $label }}" title="{{ $label }}" class="d-inline-flex align-items-center justify-content-center rounded-circle bg-white p-1">
-                                    <img src="{{ asset('footericon/' . $image) }}" alt="" width="24" height="24" class="object-fit-contain">
-                                </a>
-                            @else
-                                <span role="img" aria-label="{{ $label }} (profile link not configured)" title="{{ $label }} — profile link not configured" class="d-inline-flex align-items-center justify-content-center rounded-circle bg-white p-1">
-                                    <img src="{{ asset('footericon/' . $image) }}" alt="" width="24" height="24" class="object-fit-contain">
-                                </span>
-                            @endif
-                        @endforeach
-                    </div>
-
-                    {{-- Copyright --}}
-                    <p class="st-footer-copy">
-                        &copy; {{ date('Y') }} SHABDD.com All rights reserved.
-                    </p>
-                </div>
+                {{-- Copyright --}}
+                <p class="st-footer-copy">
+                    &copy; {{ date('Y') }} SHABDD.com All rights reserved.
+                </p>
 
             </div>
         </div>
