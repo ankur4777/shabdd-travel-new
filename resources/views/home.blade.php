@@ -1,5 +1,63 @@
 @extends('layouts.app')
 
+{{-- Seasonal homepage greeting; scoped to the existing video hero. --}}
+@push('styles')
+<style>
+    .st-hero .st-newyear-2027 {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        max-width: 100%;
+        margin-bottom: 22px;
+        padding: 12px 18px;
+        border: 1px solid rgba(255, 217, 137, .66);
+        border-radius: 16px;
+        background: linear-gradient(110deg, rgba(28, 19, 17, .88), rgba(67, 31, 24, .84));
+        color: #fff;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, .20);
+    }
+    .st-hero .st-newyear-2027__spark {
+        flex: 0 0 36px;
+        width: 36px;
+        height: 36px;
+        color: #ffda89;
+    }
+    .st-hero .st-newyear-2027__copy {
+        display: block;
+        min-width: 0;
+    }
+    .st-hero .st-newyear-2027__title {
+        display: block;
+        color: #ffe2a0;
+        font-size: clamp(1.2rem, 2.4vw, 2rem);
+        line-height: 1.2;
+        font-weight: 800;
+        letter-spacing: -.02em;
+    }
+    .st-hero .st-newyear-2027__tagline {
+        display: block;
+        margin-top: 5px;
+        font-size: clamp(.75rem, 1.15vw, .93rem);
+        font-weight: 600;
+        line-height: 1.45;
+        color: #fff7e9;
+    }
+    @media (max-width: 575.98px) {
+        .st-hero .st-newyear-2027 {
+            gap: 9px;
+            padding: 10px 12px;
+            margin-bottom: 16px;
+            border-radius: 12px;
+        }
+        .st-hero .st-newyear-2027__spark {
+            flex-basis: 28px;
+            width: 28px;
+            height: 28px;
+        }
+    }
+</style>
+@endpush
+
 @section('content')
     <section class="st-hero" data-hero-media="video" style="--hero-image:none;">
         <!-- Switch to video background by setting data-hero-media="video" -->
@@ -12,6 +70,23 @@
 
         <div class="container st-hero-inner">
             <div class="st-hero-copy">
+                {{-- Display through 7 January 2027 in the Indian business timezone. --}}
+                @php($newYearDate = now('Asia/Kolkata')->toDateString())
+                @if($newYearDate >= '2026-12-30' && $newYearDate < '2027-01-08')
+                    <div class="st-newyear-2027">
+                        <svg class="st-newyear-2027__spark" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                            <path d="M20 3v8m0 18v8M3 20h8m18 0h8M8 8l6 6m12 12 6 6M32 8l-6 6M14 26l-6 6"/>
+                            <path d="M20 12c0 4.4 3.6 8 8 8-4.4 0-8 3.6-8 8 0-4.4-3.6-8-8-8 4.4 0 8-3.6 8-8Z" fill="currentColor" stroke="none"/>
+                            <circle cx="5" cy="32" r="1" fill="currentColor" stroke="none"/>
+                            <circle cx="35" cy="5" r="1" fill="currentColor" stroke="none"/>
+                        </svg>
+                        <span class="st-newyear-2027__copy">
+                            <strong class="st-newyear-2027__title">Happy New Year 2027</strong>
+                            <span class="st-newyear-2027__tagline">New year. New destinations. New memories.</span>
+                        </span>
+                    </div>
+                @endif
+
                 <h1 class="st-hero-title">
                     Explore The World<br>With SHABDD
                 </h1>
