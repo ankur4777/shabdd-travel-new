@@ -163,17 +163,22 @@
     <section class="st-hero" data-hero-media="video" style="--hero-image:none;">
         <!-- Switch to video background by setting data-hero-media="video" -->
         <!-- Add your image URL in --hero-image and add your video source below -->
+        {{-- Seasonal video and effects display through 7 January 2027 (IST). --}}
+        @php
+            $newYearDate = now('Asia/Kolkata')->toDateString();
+            $showNewYear2027 = $newYearDate >= '2026-12-30' && $newYearDate < '2027-01-08';
+            $newYearVideo = 'images/shabdd-travels-new-year-2027-background.mp4';
+            $useNewYearVideo = $showNewYear2027 && is_file(public_path($newYearVideo));
+        @endphp
         <video class="st-hero-video" autoplay muted loop playsinline>
+            @if($useNewYearVideo)
+                <source src="{{ asset($newYearVideo) }}" type="video/mp4">
+            @endif
             <source src="{{ asset('images/hero-bg-video.mp4') }}" type="video/mp4">
         </video>
 
         <div class="st-hero-overlay" aria-hidden="true"></div>
 
-        {{-- Seasonal effects display through 7 January 2027 (IST). --}}
-        @php
-            $newYearDate = now('Asia/Kolkata')->toDateString();
-            $showNewYear2027 = $newYearDate >= '2026-12-30' && $newYearDate < '2027-01-08';
-        @endphp
         @if($showNewYear2027)
             <div class="st-newyear-snow" aria-hidden="true">
                 <span class="st-newyear-snow__flake" style="--x:3%;--size:3px;--speed:8s;--delay:-0s;--drift:12px;--alpha:0.45;"></span>
