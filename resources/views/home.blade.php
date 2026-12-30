@@ -1,59 +1,99 @@
 @extends('layouts.app')
 
-{{-- Seasonal homepage greeting; scoped to the existing video hero. --}}
+{{-- Seasonal snowfall, scoped to the homepage hero only. --}}
 @push('styles')
 <style>
     .st-hero .st-newyear-2027 {
-        display: inline-flex;
-        align-items: center;
-        gap: 12px;
+        position: relative;
         max-width: 100%;
-        margin-bottom: 22px;
-        padding: 12px 18px;
-        border: 1px solid rgba(255, 217, 137, .66);
-        border-radius: 16px;
-        background: linear-gradient(110deg, rgba(28, 19, 17, .88), rgba(67, 31, 24, .84));
+        margin: 0 0 23px;
         color: #fff;
-        box-shadow: 0 8px 24px rgba(0, 0, 0, .20);
-    }
-    .st-hero .st-newyear-2027__spark {
-        flex: 0 0 36px;
-        width: 36px;
-        height: 36px;
-        color: #ffda89;
-    }
-    .st-hero .st-newyear-2027__copy {
-        display: block;
-        min-width: 0;
+        text-shadow: 0 2px 6px rgba(15, 23, 42, .9), 0 0 24px rgba(196, 230, 255, .4);
     }
     .st-hero .st-newyear-2027__title {
-        display: block;
-        color: #ffe2a0;
-        font-size: clamp(1.2rem, 2.4vw, 2rem);
-        line-height: 1.2;
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        column-gap: .3em;
+        font-size: clamp(1.45rem, 3vw, 2.65rem);
         font-weight: 800;
-        letter-spacing: -.02em;
+        line-height: 1.15;
+        letter-spacing: -.025em;
+        color: #fff;
+    }
+    .st-hero .st-newyear-2027__year {
+        font-size: 1.2em;
+        color: #ffe2a0;
+        text-shadow: 0 2px 7px rgba(15, 23, 42, .8), 0 0 20px rgba(255, 220, 138, .55);
+        animation: st-newyear-year-glow 2.8s ease-in-out infinite alternate;
     }
     .st-hero .st-newyear-2027__tagline {
         display: block;
-        margin-top: 5px;
-        font-size: clamp(.75rem, 1.15vw, .93rem);
+        margin-top: 6px;
+        color: #fff;
+        font-size: clamp(.8rem, 1.15vw, 1rem);
         font-weight: 600;
         line-height: 1.45;
-        color: #fff7e9;
+    }
+    .st-hero .st-newyear-snow {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        overflow: hidden;
+        pointer-events: none;
+        background: linear-gradient(150deg, rgba(16, 36, 65, .18), transparent 65%);
+    }
+    .st-hero .st-newyear-snow + .st-hero-inner {
+        position: relative;
+        z-index: 1;
+    }
+    .st-hero .st-newyear-snow__flake {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: var(--x);
+        width: var(--size);
+        animation: st-newyear-snow-fall var(--speed) linear var(--delay) infinite;
+        opacity: var(--alpha);
+    }
+    .st-hero .st-newyear-snow__flake::before {
+        content: '';
+        position: absolute;
+        top: -16px;
+        left: 0;
+        width: var(--size);
+        height: var(--size);
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 0 6px rgba(224, 242, 254, .85);
+    }
+    .st-hero .st-newyear-snow__flake:nth-child(7n)::before {
+        content: '❄';
+        width: auto;
+        height: auto;
+        background: transparent;
+        box-shadow: none;
+        color: #fff;
+        font-size: 15px;
+        line-height: 1;
+        text-shadow: 0 0 7px rgba(225, 244, 255, .75);
+    }
+    @keyframes st-newyear-snow-fall {
+        0% { transform: translate3d(0, -3%, 0); }
+        50% { transform: translate3d(var(--drift), 50%, 0); }
+        100% { transform: translate3d(0, 104%, 0); }
+    }
+    @keyframes st-newyear-year-glow {
+        from { text-shadow: 0 2px 7px rgba(15, 23, 42, .8), 0 0 12px rgba(255, 220, 138, .3); }
+        to { text-shadow: 0 2px 7px rgba(15, 23, 42, .8), 0 0 24px rgba(255, 220, 138, .7); }
     }
     @media (max-width: 575.98px) {
-        .st-hero .st-newyear-2027 {
-            gap: 9px;
-            padding: 10px 12px;
-            margin-bottom: 16px;
-            border-radius: 12px;
-        }
-        .st-hero .st-newyear-2027__spark {
-            flex-basis: 28px;
-            width: 28px;
-            height: 28px;
-        }
+        .st-hero .st-newyear-2027 { margin-bottom: 16px; }
+        .st-hero .st-newyear-snow__flake:nth-child(n+21) { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .st-hero .st-newyear-snow { display: none; }
+        .st-hero .st-newyear-2027__year { animation: none; }
     }
 </style>
 @endpush
@@ -68,24 +108,57 @@
 
         <div class="st-hero-overlay" aria-hidden="true"></div>
 
+        {{-- Seasonal effects display through 7 January 2027 (IST). --}}
+        @php
+            $newYearDate = now('Asia/Kolkata')->toDateString();
+            $showNewYear2027 = $newYearDate >= '2026-12-30' && $newYearDate < '2027-01-08';
+        @endphp
+        @if($showNewYear2027)
+            <div class="st-newyear-snow" aria-hidden="true">
+                <span class="st-newyear-snow__flake" style="--x:3%;--size:3px;--speed:8s;--delay:-0s;--drift:12px;--alpha:0.45;"></span>
+                <span class="st-newyear-snow__flake" style="--x:40%;--size:4px;--speed:12s;--delay:-1.9s;--drift:-19px;--alpha:0.75;"></span>
+                <span class="st-newyear-snow__flake" style="--x:77%;--size:5px;--speed:16s;--delay:-3.8s;--drift:26px;--alpha:0.55;"></span>
+                <span class="st-newyear-snow__flake" style="--x:15%;--size:6px;--speed:11s;--delay:-5.7s;--drift:-33px;--alpha:0.85;"></span>
+                <span class="st-newyear-snow__flake" style="--x:52%;--size:7px;--speed:15s;--delay:-7.6s;--drift:40px;--alpha:0.65;"></span>
+                <span class="st-newyear-snow__flake" style="--x:89%;--size:8px;--speed:10s;--delay:-9.5s;--drift:-12px;--alpha:0.45;"></span>
+                <span class="st-newyear-snow__flake" style="--x:27%;--size:3px;--speed:14s;--delay:-11.4s;--drift:19px;--alpha:0.75;"></span>
+                <span class="st-newyear-snow__flake" style="--x:64%;--size:4px;--speed:9s;--delay:-13.3s;--drift:-26px;--alpha:0.55;"></span>
+                <span class="st-newyear-snow__flake" style="--x:2%;--size:5px;--speed:13s;--delay:-0.2s;--drift:33px;--alpha:0.85;"></span>
+                <span class="st-newyear-snow__flake" style="--x:39%;--size:6px;--speed:8s;--delay:-2.1s;--drift:-40px;--alpha:0.65;"></span>
+                <span class="st-newyear-snow__flake" style="--x:76%;--size:7px;--speed:12s;--delay:-4s;--drift:12px;--alpha:0.45;"></span>
+                <span class="st-newyear-snow__flake" style="--x:14%;--size:8px;--speed:16s;--delay:-5.9s;--drift:-19px;--alpha:0.75;"></span>
+                <span class="st-newyear-snow__flake" style="--x:51%;--size:3px;--speed:11s;--delay:-7.8s;--drift:26px;--alpha:0.55;"></span>
+                <span class="st-newyear-snow__flake" style="--x:88%;--size:4px;--speed:15s;--delay:-9.7s;--drift:-33px;--alpha:0.85;"></span>
+                <span class="st-newyear-snow__flake" style="--x:26%;--size:5px;--speed:10s;--delay:-11.6s;--drift:40px;--alpha:0.65;"></span>
+                <span class="st-newyear-snow__flake" style="--x:63%;--size:6px;--speed:14s;--delay:-13.5s;--drift:-12px;--alpha:0.45;"></span>
+                <span class="st-newyear-snow__flake" style="--x:1%;--size:7px;--speed:9s;--delay:-0.4s;--drift:19px;--alpha:0.75;"></span>
+                <span class="st-newyear-snow__flake" style="--x:38%;--size:8px;--speed:13s;--delay:-2.3s;--drift:-26px;--alpha:0.55;"></span>
+                <span class="st-newyear-snow__flake" style="--x:75%;--size:3px;--speed:8s;--delay:-4.2s;--drift:33px;--alpha:0.85;"></span>
+                <span class="st-newyear-snow__flake" style="--x:13%;--size:4px;--speed:12s;--delay:-6.1s;--drift:-40px;--alpha:0.65;"></span>
+                <span class="st-newyear-snow__flake" style="--x:50%;--size:5px;--speed:16s;--delay:-8s;--drift:12px;--alpha:0.45;"></span>
+                <span class="st-newyear-snow__flake" style="--x:87%;--size:6px;--speed:11s;--delay:-9.9s;--drift:-19px;--alpha:0.75;"></span>
+                <span class="st-newyear-snow__flake" style="--x:25%;--size:7px;--speed:15s;--delay:-11.8s;--drift:26px;--alpha:0.55;"></span>
+                <span class="st-newyear-snow__flake" style="--x:62%;--size:8px;--speed:10s;--delay:-13.7s;--drift:-33px;--alpha:0.85;"></span>
+                <span class="st-newyear-snow__flake" style="--x:0%;--size:3px;--speed:14s;--delay:-0.6s;--drift:40px;--alpha:0.65;"></span>
+                <span class="st-newyear-snow__flake" style="--x:37%;--size:4px;--speed:9s;--delay:-2.5s;--drift:-12px;--alpha:0.45;"></span>
+                <span class="st-newyear-snow__flake" style="--x:74%;--size:5px;--speed:13s;--delay:-4.4s;--drift:19px;--alpha:0.75;"></span>
+                <span class="st-newyear-snow__flake" style="--x:12%;--size:6px;--speed:8s;--delay:-6.3s;--drift:-26px;--alpha:0.55;"></span>
+                <span class="st-newyear-snow__flake" style="--x:49%;--size:7px;--speed:12s;--delay:-8.2s;--drift:33px;--alpha:0.85;"></span>
+                <span class="st-newyear-snow__flake" style="--x:86%;--size:8px;--speed:16s;--delay:-10.1s;--drift:-40px;--alpha:0.65;"></span>
+                <span class="st-newyear-snow__flake" style="--x:24%;--size:3px;--speed:11s;--delay:-12s;--drift:12px;--alpha:0.45;"></span>
+                <span class="st-newyear-snow__flake" style="--x:61%;--size:4px;--speed:15s;--delay:-13.9s;--drift:-19px;--alpha:0.75;"></span>
+                <span class="st-newyear-snow__flake" style="--x:98%;--size:5px;--speed:10s;--delay:-0.8s;--drift:26px;--alpha:0.55;"></span>
+                <span class="st-newyear-snow__flake" style="--x:36%;--size:6px;--speed:14s;--delay:-2.7s;--drift:-33px;--alpha:0.85;"></span>
+                <span class="st-newyear-snow__flake" style="--x:73%;--size:7px;--speed:9s;--delay:-4.6s;--drift:40px;--alpha:0.65;"></span>
+            </div>
+        @endif
+
         <div class="container st-hero-inner">
             <div class="st-hero-copy">
-                {{-- Display through 7 January 2027 in the Indian business timezone. --}}
-                @php
-                    $newYearDate = now('Asia/Kolkata')->toDateString();
-                @endphp
-                @if($newYearDate >= '2026-12-30' && $newYearDate < '2027-01-08')
+                @if($showNewYear2027)
                     <div class="st-newyear-2027">
-                        <svg class="st-newyear-2027__spark" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                            <path d="M20 3v8m0 18v8M3 20h8m18 0h8M8 8l6 6m12 12 6 6M32 8l-6 6M14 26l-6 6"/>
-                            <path d="M20 12c0 4.4 3.6 8 8 8-4.4 0-8 3.6-8 8 0-4.4-3.6-8-8-8 4.4 0 8-3.6 8-8Z" fill="currentColor" stroke="none"/>
-                            <circle cx="5" cy="32" r="1" fill="currentColor" stroke="none"/>
-                            <circle cx="35" cy="5" r="1" fill="currentColor" stroke="none"/>
-                        </svg>
-                        <span class="st-newyear-2027__copy">
-                            <strong class="st-newyear-2027__title">Happy New Year 2027</strong>
-                            <span class="st-newyear-2027__tagline">New year. New destinations. New memories.</span>
-                        </span>
+                        <strong class="st-newyear-2027__title">Happy New Year <span class="st-newyear-2027__year">2027</span></strong>
+                        <span class="st-newyear-2027__tagline">New year. New destinations. New memories.</span>
                     </div>
                 @endif
 
