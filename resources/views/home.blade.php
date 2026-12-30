@@ -71,7 +71,9 @@
         <div class="container st-hero-inner">
             <div class="st-hero-copy">
                 {{-- Display through 7 January 2027 in the Indian business timezone. --}}
-                @php($newYearDate = now('Asia/Kolkata')->toDateString())
+                @php
+                    $newYearDate = now('Asia/Kolkata')->toDateString();
+                @endphp
                 @if($newYearDate >= '2026-12-30' && $newYearDate < '2027-01-08')
                     <div class="st-newyear-2027">
                         <svg class="st-newyear-2027__spark" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
