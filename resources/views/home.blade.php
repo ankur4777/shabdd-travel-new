@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-{{-- Seasonal snowfall, scoped to the homepage hero only. --}}
+{{-- Seasonal snowfall and fireworks, scoped to the homepage hero only. --}}
 @push('styles')
 <style>
     .st-hero .st-newyear-2027 {
@@ -19,13 +19,20 @@
         font-weight: 800;
         line-height: 1.15;
         letter-spacing: -.025em;
-        color: #fff;
+        color: #ffe4a8;
+    }
+    .st-hero .st-newyear-2027__words {
+        display: inline-block;
+        color: #ffe4a8;
+        animation: st-newyear-text-color 6s ease-in-out infinite;
     }
     .st-hero .st-newyear-2027__year {
         font-size: 1.2em;
         color: #ffe2a0;
         text-shadow: 0 2px 7px rgba(15, 23, 42, .8), 0 0 20px rgba(255, 220, 138, .55);
-        animation: st-newyear-year-glow 2.8s ease-in-out infinite alternate;
+        display: inline-block;
+        transform-origin: center bottom;
+        animation: st-newyear-year-glow 2.8s ease-in-out infinite alternate, st-newyear-year-float 3.6s ease-in-out infinite;
     }
     .st-hero .st-newyear-2027__tagline {
         display: block;
@@ -43,7 +50,7 @@
         pointer-events: none;
         background: linear-gradient(150deg, rgba(16, 36, 65, .18), transparent 65%);
     }
-    .st-hero .st-newyear-snow + .st-hero-inner {
+    .st-hero .st-newyear-snow ~ .st-hero-inner {
         position: relative;
         z-index: 1;
     }
@@ -78,6 +85,56 @@
         line-height: 1;
         text-shadow: 0 0 7px rgba(225, 244, 255, .75);
     }
+    .st-hero .st-newyear-fireworks {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        overflow: hidden;
+        pointer-events: none;
+    }
+    .st-hero .st-newyear-firework {
+        position: absolute;
+        left: var(--fx);
+        top: var(--fy);
+        width: clamp(100px, 19vw, 230px);
+        aspect-ratio: 1;
+        transform: translate(-50%, -50%);
+        color: var(--firework-color);
+    }
+    .st-hero .st-newyear-firework svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        opacity: 0;
+        transform-origin: center;
+        animation: st-newyear-firework-burst var(--period) ease-out var(--phase) infinite;
+    }
+    .st-hero .st-newyear-firework .st-newyear-firework__rays {
+        stroke: currentColor;
+        stroke-width: 1.5;
+        stroke-linecap: round;
+        fill: none;
+    }
+    .st-hero .st-newyear-firework .st-newyear-firework__sparks {
+        fill: currentColor;
+    }
+    @keyframes st-newyear-firework-burst {
+        0%, 5% { opacity: 0; transform: scale(.1); }
+        12% { opacity: .9; transform: scale(.38); }
+        24% { opacity: .8; transform: scale(.72); }
+        49% { opacity: .25; transform: scale(1.05); }
+        66%, 100% { opacity: 0; transform: scale(1.23); }
+    }
+    @keyframes st-newyear-text-color {
+        0%, 100% { color: #ffe4a8; text-shadow: 0 2px 6px #172033, 0 0 18px rgba(255, 206, 110, .55); }
+        33% { color: #ffb9c5; text-shadow: 0 2px 6px #172033, 0 0 18px rgba(255, 130, 160, .55); }
+        66% { color: #b8e9ff; text-shadow: 0 2px 6px #172033, 0 0 18px rgba(125, 211, 252, .55); }
+    }
+    @keyframes st-newyear-year-float {
+        0%, 100% { transform: translateY(0) scale(1); }
+        50% { transform: translateY(-3px) scale(1.035); }
+    }
     @keyframes st-newyear-snow-fall {
         0% { transform: translate3d(0, -3%, 0); }
         50% { transform: translate3d(var(--drift), 50%, 0); }
@@ -90,9 +147,13 @@
     @media (max-width: 575.98px) {
         .st-hero .st-newyear-2027 { margin-bottom: 16px; }
         .st-hero .st-newyear-snow__flake:nth-child(n+21) { display: none; }
+        .st-hero .st-newyear-firework { width: 110px; }
+        .st-hero .st-newyear-firework:nth-child(n+4) { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
-        .st-hero .st-newyear-snow { display: none; }
+        .st-hero .st-newyear-snow,
+        .st-hero .st-newyear-fireworks { display: none; }
+        .st-hero .st-newyear-2027__words,
         .st-hero .st-newyear-2027__year { animation: none; }
     }
 </style>
@@ -151,13 +212,20 @@
                 <span class="st-newyear-snow__flake" style="--x:36%;--size:6px;--speed:14s;--delay:-2.7s;--drift:-33px;--alpha:0.85;"></span>
                 <span class="st-newyear-snow__flake" style="--x:73%;--size:7px;--speed:9s;--delay:-4.6s;--drift:40px;--alpha:0.65;"></span>
             </div>
+            <div class="st-newyear-fireworks" aria-hidden="true">
+                <span class="st-newyear-firework" style="--fx:12%;--fy:13%;--firework-color:#ffd166;--period:6.8s;--phase:-1s;"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path class="st-newyear-firework__rays" d="M63.00 50.00 L80.00 50.00 M64.78 56.12 L81.41 63.01 M63.44 63.44 L76.87 76.87 M54.97 62.01 L66.07 88.80 M50.00 66.00 L50.00 80.00 M42.73 67.55 L36.99 81.41 M40.81 59.19 L23.13 76.87 M35.22 56.12 L11.20 66.07 M31.00 50.00 L20.00 50.00 M37.99 45.03 L18.59 36.99 M38.69 38.69 L23.13 23.13 M42.73 32.45 L33.93 11.20 M50.00 37.00 L50.00 20.00 M56.12 35.22 L63.01 18.59 M63.44 36.56 L76.87 23.13 M62.01 45.03 L88.80 33.93"/><g class="st-newyear-firework__sparks"><circle cx="92.79" cy="54.29" r="1.45"/><circle cx="89.65" cy="71.29" r="0.85"/><circle cx="79.75" cy="86.39" r="0.85"/><circle cx="62.41" cy="91.17" r="1.45"/><circle cx="45.51" cy="94.78" r="0.85"/><circle cx="27.77" cy="91.41" r="0.85"/><circle cx="16.71" cy="77.22" r="1.45"/><circle cx="6.91" cy="62.98" r="0.85"/><circle cx="3.23" cy="45.31" r="0.85"/><circle cx="12.11" cy="29.66" r="1.45"/><circle cx="21.52" cy="15.16" r="0.85"/><circle cx="36.44" cy="5.00" r="0.85"/><circle cx="54.29" cy="7.21" r="1.45"/><circle cx="71.29" cy="10.35" r="0.85"/><circle cx="86.39" cy="20.25" r="0.85"/><circle cx="91.17" cy="37.59" r="1.45"/></g></svg></span>
+                <span class="st-newyear-firework" style="--fx:83%;--fy:10%;--firework-color:#fda4af;--period:7.9s;--phase:-4.1s;"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path class="st-newyear-firework__rays" d="M62.89 51.69 L79.75 53.89 M63.86 57.99 L79.46 66.97 M61.58 65.06 L73.16 80.13 M53.38 62.55 L60.91 90.56 M47.93 65.86 L46.11 79.75 M40.51 66.46 L33.03 79.46 M39.69 57.92 L19.87 73.16 M34.55 54.16 L9.44 60.91 M31.16 47.54 L20.25 46.11 M38.74 43.51 L20.54 33.03 M40.25 37.32 L26.84 19.87 M45.07 31.65 L39.09 9.44 M51.69 37.11 L53.89 20.25 M57.99 36.14 L66.97 20.54 M65.06 38.42 L80.13 26.84 M62.55 46.62 L90.56 39.09"/><g class="st-newyear-firework__sparks"><circle cx="91.87" cy="59.80" r="1.45"/><circle cx="86.55" cy="76.25" r="0.85"/><circle cx="74.78" cy="89.94" r="0.85"/><circle cx="56.97" cy="92.43" r="1.45"/><circle cx="39.74" cy="93.81" r="0.85"/><circle cx="22.59" cy="88.18" r="0.85"/><circle cx="13.46" cy="72.67" r="1.45"/><circle cx="5.59" cy="57.29" r="0.85"/><circle cx="4.24" cy="39.29" r="0.85"/><circle cx="15.07" cy="24.92" r="1.45"/><circle cx="26.27" cy="11.76" r="0.85"/><circle cx="42.39" cy="3.62" r="0.85"/><circle cx="59.80" cy="8.13" r="1.45"/><circle cx="76.25" cy="13.45" r="0.85"/><circle cx="89.94" cy="25.22" r="0.85"/><circle cx="92.43" cy="43.03" r="1.45"/></g></svg></span>
+                <span class="st-newyear-firework" style="--fx:48%;--fy:11%;--firework-color:#bae6fd;--period:8.4s;--phase:-2.6s;"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path class="st-newyear-firework__rays" d="M63.00 50.00 L80.00 50.00 M64.78 56.12 L81.41 63.01 M63.44 63.44 L76.87 76.87 M54.97 62.01 L66.07 88.80 M50.00 66.00 L50.00 80.00 M42.73 67.55 L36.99 81.41 M40.81 59.19 L23.13 76.87 M35.22 56.12 L11.20 66.07 M31.00 50.00 L20.00 50.00 M37.99 45.03 L18.59 36.99 M38.69 38.69 L23.13 23.13 M42.73 32.45 L33.93 11.20 M50.00 37.00 L50.00 20.00 M56.12 35.22 L63.01 18.59 M63.44 36.56 L76.87 23.13 M62.01 45.03 L88.80 33.93"/><g class="st-newyear-firework__sparks"><circle cx="92.79" cy="54.29" r="1.45"/><circle cx="89.65" cy="71.29" r="0.85"/><circle cx="79.75" cy="86.39" r="0.85"/><circle cx="62.41" cy="91.17" r="1.45"/><circle cx="45.51" cy="94.78" r="0.85"/><circle cx="27.77" cy="91.41" r="0.85"/><circle cx="16.71" cy="77.22" r="1.45"/><circle cx="6.91" cy="62.98" r="0.85"/><circle cx="3.23" cy="45.31" r="0.85"/><circle cx="12.11" cy="29.66" r="1.45"/><circle cx="21.52" cy="15.16" r="0.85"/><circle cx="36.44" cy="5.00" r="0.85"/><circle cx="54.29" cy="7.21" r="1.45"/><circle cx="71.29" cy="10.35" r="0.85"/><circle cx="86.39" cy="20.25" r="0.85"/><circle cx="91.17" cy="37.59" r="1.45"/></g></svg></span>
+                <span class="st-newyear-firework" style="--fx:94%;--fy:67%;--firework-color:#ffe4a8;--period:9.2s;--phase:-5.4s;"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path class="st-newyear-firework__rays" d="M62.89 51.69 L79.75 53.89 M63.86 57.99 L79.46 66.97 M61.58 65.06 L73.16 80.13 M53.38 62.55 L60.91 90.56 M47.93 65.86 L46.11 79.75 M40.51 66.46 L33.03 79.46 M39.69 57.92 L19.87 73.16 M34.55 54.16 L9.44 60.91 M31.16 47.54 L20.25 46.11 M38.74 43.51 L20.54 33.03 M40.25 37.32 L26.84 19.87 M45.07 31.65 L39.09 9.44 M51.69 37.11 L53.89 20.25 M57.99 36.14 L66.97 20.54 M65.06 38.42 L80.13 26.84 M62.55 46.62 L90.56 39.09"/><g class="st-newyear-firework__sparks"><circle cx="91.87" cy="59.80" r="1.45"/><circle cx="86.55" cy="76.25" r="0.85"/><circle cx="74.78" cy="89.94" r="0.85"/><circle cx="56.97" cy="92.43" r="1.45"/><circle cx="39.74" cy="93.81" r="0.85"/><circle cx="22.59" cy="88.18" r="0.85"/><circle cx="13.46" cy="72.67" r="1.45"/><circle cx="5.59" cy="57.29" r="0.85"/><circle cx="4.24" cy="39.29" r="0.85"/><circle cx="15.07" cy="24.92" r="1.45"/><circle cx="26.27" cy="11.76" r="0.85"/><circle cx="42.39" cy="3.62" r="0.85"/><circle cx="59.80" cy="8.13" r="1.45"/><circle cx="76.25" cy="13.45" r="0.85"/><circle cx="89.94" cy="25.22" r="0.85"/><circle cx="92.43" cy="43.03" r="1.45"/></g></svg></span>
+                <span class="st-newyear-firework" style="--fx:7%;--fy:74%;--firework-color:#ddd6fe;--period:8.7s;--phase:-7s;"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path class="st-newyear-firework__rays" d="M63.00 50.00 L80.00 50.00 M64.78 56.12 L81.41 63.01 M63.44 63.44 L76.87 76.87 M54.97 62.01 L66.07 88.80 M50.00 66.00 L50.00 80.00 M42.73 67.55 L36.99 81.41 M40.81 59.19 L23.13 76.87 M35.22 56.12 L11.20 66.07 M31.00 50.00 L20.00 50.00 M37.99 45.03 L18.59 36.99 M38.69 38.69 L23.13 23.13 M42.73 32.45 L33.93 11.20 M50.00 37.00 L50.00 20.00 M56.12 35.22 L63.01 18.59 M63.44 36.56 L76.87 23.13 M62.01 45.03 L88.80 33.93"/><g class="st-newyear-firework__sparks"><circle cx="92.79" cy="54.29" r="1.45"/><circle cx="89.65" cy="71.29" r="0.85"/><circle cx="79.75" cy="86.39" r="0.85"/><circle cx="62.41" cy="91.17" r="1.45"/><circle cx="45.51" cy="94.78" r="0.85"/><circle cx="27.77" cy="91.41" r="0.85"/><circle cx="16.71" cy="77.22" r="1.45"/><circle cx="6.91" cy="62.98" r="0.85"/><circle cx="3.23" cy="45.31" r="0.85"/><circle cx="12.11" cy="29.66" r="1.45"/><circle cx="21.52" cy="15.16" r="0.85"/><circle cx="36.44" cy="5.00" r="0.85"/><circle cx="54.29" cy="7.21" r="1.45"/><circle cx="71.29" cy="10.35" r="0.85"/><circle cx="86.39" cy="20.25" r="0.85"/><circle cx="91.17" cy="37.59" r="1.45"/></g></svg></span>
+            </div>
         @endif
 
         <div class="container st-hero-inner">
             <div class="st-hero-copy">
                 @if($showNewYear2027)
                     <div class="st-newyear-2027">
-                        <strong class="st-newyear-2027__title">Happy New Year <span class="st-newyear-2027__year">2027</span></strong>
+                        <strong class="st-newyear-2027__title"><span class="st-newyear-2027__words">Happy New Year</span> <span class="st-newyear-2027__year">2027</span></strong>
                         <span class="st-newyear-2027__tagline">New year. New destinations. New memories.</span>
                     </div>
                 @endif
